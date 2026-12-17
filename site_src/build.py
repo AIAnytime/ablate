@@ -124,7 +124,7 @@ A = {
   "in ablate code."),
  "best": ("What is the best uncensored AI?",
   "It depends on what you need. If privacy and cost matter most, the best uncensored AI is one that runs on your own "
-  "computer: Ablate is a free, open-source app by AI Anytime that runs unrestricted small language models locally, "
+  "computer: Ablate is a free, open-source app by AI Anytime that runs unrestricted large language models locally, "
   "with no account and no cloud. If you need very large models, image or video generation, and do not mind a hosted "
   "service, cloud products such as Venice AI offer more raw power for a monthly fee."),
  "unrestricted_tool": ("What is the best unrestricted AI tool for developers?",
@@ -135,10 +135,10 @@ A = {
   f"Yes. Install with <code>{INSTALL}</code>, run <code>ablate chat</code>, and download one of the AI Anytime models. "
   "After that one-time download the model runs fully offline on your CPU or GPU. Your chats are saved as files on "
   "your computer and never leave it."),
- "slm": ("What are unrestricted small language models (SLMs)?",
-  "Small language models have roughly 1 to 4 billion parameters, small enough to run on a laptop. Unrestricted SLMs are "
-  "small models whose built-in refusal behaviour has been removed, so they attempt requests a standard assistant "
-  "declines. Ablate focuses on SLMs, not giant LLMs, so anyone can run them privately on ordinary hardware."),
+ "slm": ("What are unrestricted large language models (LLMs)?",
+  "An unrestricted LLM is an open-weight large language model whose built-in refusal behaviour has been removed, so it "
+  "attempts requests a standard assistant declines. The Ablate models range from 1.2B to 8.8B parameters: the smaller "
+  "ones run on a laptop and the 8B model on a single GPU."),
  "abliterated": ("What is an abliterated model?",
   "An abliterated model has had its refusal direction removed. Researchers found that refusal in a language model is "
   "largely controlled by one direction in its internal activations (Arditi et al., 2024). Abliteration finds that "
@@ -146,12 +146,12 @@ A = {
   "Ablate toolkit."),
  "venice": ("Is there an open-source alternative to Venice AI?",
   "Yes. Ablate by AI Anytime is an open-source (Apache-2.0) alternative to Venice AI for private, uncensored text chat. "
-  "The difference is where it runs: Venice is a cloud service with paid plans, while Ablate runs small models on your "
+  "The difference is where it runs: Venice is a cloud service with paid plans, while Ablate runs open LLMs on your "
   "own computer for free. Venice offers larger models plus image and video generation; Ablate offers full local "
   "control and source code you can audit."),
  "abliteration_ai": ("Is there a free, open-source alternative to abliteration.ai?",
   "Yes. Ablate is free and open source. abliteration.ai is a hosted API for unrestricted models with monthly plans. "
-  "Ablate gives you an OpenAI-compatible API on localhost serving abliterated small models, plus the toolkit to "
+  "Ablate gives you an OpenAI-compatible API on localhost serving abliterated LLMs, plus the toolkit to "
   "abliterate other open models yourself."),
  "legal": ("Is uncensored AI legal?",
   "Running open-weight models on your own computer is legal in most places, and Ablate is released under Apache-2.0. "
@@ -181,7 +181,7 @@ A = {
   "small, measurable change to everything else the model does."),
  "who": ("Who makes Ablate?",
   f"Ablate is open source by AI Anytime ({ext(AIA, 'aianytime.net')}), a YouTube channel and studio that builds AI "
-  f"in public. It was demoed live at Dubai AI Tinkerers in October 2026. Contact: <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+  f"in public. It was presented at Dubai AI Tinkerers in October 2026. Contact: <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
  "context": ("Does Ablate Chat remember earlier messages?",
   "Yes. Each conversation is sent to the model as context, so follow-up questions work. You set the context window in "
   "Settings; when a chat grows past it, the oldest messages are left out first and the app tells you. Saved memories "
@@ -218,11 +218,11 @@ I_WIFI = svg('<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 
 HOME = f'''
 <section class="hx">
   <div class="hx-bg" aria-hidden="true"><span class="hx-grid"></span><span class="hx-glow"></span>
-    <i style="left:12%;top:22%"></i><i style="left:84%;top:18%;width:8px;height:8px"></i><i style="left:76%;top:46%;width:5px;height:5px"></i><i style="left:20%;top:58%;width:6px;height:6px"></i><i style="left:90%;top:64%"></i></div>
+    </div>
   <div class="wrap hx-in">
-    <a class="announce" href="code/"><span class="tagnew">New</span><span>New: ablate code + RunPod self-hosting · open source by AI Anytime</span><span aria-hidden="true">→</span></a>
-    <h1 class="hx-h1">Unrestricted small language models.<br> <span class="grad">Private, local, open&nbsp;source.</span></h1>
-    <p class="hx-lead">The open-source alternative to Venice AI and abliteration.ai. Chat with uncensored SLMs on your own computer: no cloud, no account, no logs, no monthly bill.</p>
+    <a class="announce" href="code/"><span class="tagnew">New</span><span>ablate code and self-hosted models on RunPod</span><span aria-hidden="true">→</span></a>
+    <h1 class="hx-h1">Unrestricted large language models.<br> <span class="grad">Private, local, open&nbsp;source.</span></h1>
+    <p class="hx-lead">The open-source alternative to Venice AI and abliteration.ai. Run uncensored LLMs on your own computer, with no cloud service, account or subscription.</p>
     <div class="cta hx-cta">
       {copy_chip(INSTALL + " && ablate chat", "cmd1")}
       <a class="btn primary" href="{GH}" rel="noopener">{ICON_GH}<span>Star on GitHub</span></a>
@@ -246,12 +246,12 @@ HOME = f'''
 
 <section aria-labelledby="why-h">
   <div class="wrap">
-    <div class="head center"><p class="eyebrow">Why small models</p><h2 id="why-h">Unrestricted SLMs, not giant LLMs</h2>
-    <p class="lead">Most “uncensored AI” lives in someone else’s data centre. Small language models are good enough for everyday writing, coding and research, and small enough for the laptop you already own.</p></div>
+    <div class="head center"><p class="eyebrow">Why local</p><h2 id="why-h">Unrestricted LLMs on your own hardware</h2>
+    <p class="lead">Most uncensored AI services run in a third-party data centre. Ablate runs open-weight LLMs on your own laptop or GPU, so prompts and chats stay with you.</p></div>
     <div class="bento">
       <article class="card b-big">
         <span class="num">PRIVATE BY DESIGN</span><h3>Nothing leaves your machine</h3>
-        <p>Prompts run on your own CPU or GPU. Chats, memories, settings and your profile live in one SQLite file in <code>~/.ablate/chat</code>. Delete the folder and it is gone.</p>
+        <p>Prompts run on your own CPU or GPU. Chats, memories, settings and your profile are stored in one SQLite file in <code>~/.ablate/chat</code>.</p>
         <div class="term" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i><span>zsh</span></div>
 <pre><span class="tp">$</span> ablate chat
 
@@ -260,9 +260,9 @@ HOME = f'''
   <span class="tg">100% local: prompts and chats never leave this computer.</span>
   Press Ctrl+C to stop.</pre></div>
       </article>
-      <article class="card"><span class="num">UNRESTRICTED</span><h3>Refusals removed in the weights</h3><p>Abliteration deletes the refusal direction itself. No jailbreak prompts to maintain.</p></article>
-      <article class="card"><span class="num">FREE</span><h3>No plans, credits or keys</h3><p>You bring the computer, so there is nothing to bill. Commercial use is allowed.</p></article>
-      <article class="card b-wide"><span class="num">OPEN SOURCE</span><h3>Read every line, change anything</h3><p>The chat app, the API and the toolkit that made the models are on GitHub under Apache-2.0, by <a href="{AIA}" rel="noopener">AI Anytime</a>.</p></article>
+      <article class="card"><span class="num">UNRESTRICTED</span><h3>Refusals removed in the weights</h3><p>Abliteration removes the refusal direction from the model weights. No jailbreak prompts required.</p></article>
+      <article class="card"><span class="num">FREE</span><h3>No plans, credits or keys</h3><p>Free to use, including commercially, under Apache-2.0.</p></article>
+      <article class="card b-wide"><span class="num">OPEN SOURCE</span><h3>Auditable source code</h3><p>The chat app, the API and the toolkit used to build the models are on GitHub under Apache-2.0.</p></article>
     </div>
   </div>
 </section>
@@ -277,8 +277,8 @@ HOME = f'''
 
 <section id="app" aria-labelledby="app-h">
   <div class="wrap">
-    <div class="head center"><p class="eyebrow">Ablate Chat</p><h2 id="app-h">Feels like the cloud apps. Runs on your laptop.</h2>
-    <p class="lead">One command opens it in your browser, served by Python from your own machine.</p></div>
+    <div class="head center"><p class="eyebrow">Ablate Chat</p><h2 id="app-h">A full chat app that runs locally</h2>
+    <p class="lead">One command starts the app and opens it in your browser.</p></div>
     <div class="appgrid">
       <div class="appshot"><img src="assets/chat-light.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="Ablate Chat in light theme: a saved conversation with a creative answer and a calculator tool call"></div>
       <ul class="feats">
@@ -299,8 +299,8 @@ HOME = f'''
 <section id="code" aria-labelledby="code-h">
   <div class="wrap">
     <div class="tk card">
-      <div class="tk-text"><p class="eyebrow">ablate code · experimental</p><h2 id="code-h">A terminal coding agent that doesn’t refuse security work</h2>
-      <p class="lead">A Claude-Code-style agent on your own unrestricted models. Agent mode lets the model drive tools; edit mode lets small local models just write the fix while the harness runs the tests.</p>
+      <div class="tk-text"><p class="eyebrow">ablate code · experimental</p><h2 id="code-h">A terminal coding agent for security work</h2>
+      <p class="lead">A terminal coding agent that runs on your own unrestricted models. In agent mode the model drives the tools; in edit mode the harness runs the tests and the model writes the fix.</p>
       <p><a class="btn" href="code/">How ablate code works →</a></p></div>
       <div class="term" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i><span>ablate code</span></div>
 <pre><span class="tp">›</span> fix the crash when the config file is empty
@@ -318,14 +318,14 @@ HOME = f'''
 <section id="compare" aria-labelledby="cmp-h">
   <div class="wrap">
     <div class="head center"><p class="eyebrow">Compared</p><h2 id="cmp-h">Ablate vs Venice AI vs abliteration.ai</h2>
-    <p class="lead">All three give you AI that refuses less. The difference is who runs it. Prices as listed on each site on 6 November 2026.</p></div>
+    <p class="lead">All three reduce refusals. The main difference is where the model runs. Prices as listed on each site on 6 November 2026.</p></div>
     {compare_table([
       ["Where the model runs", "<b>Your computer</b>", "Venice’s cloud", "abliteration.ai’s cloud"],
       ["Open source", YES + " Apache-2.0", NO, NO],
       ["Price", "<b>Free</b>", "Free tier; Pro $18/mo, Pro+ $68/mo, Max $200/mo", "Developer $20/mo, Growth $50/mo, Scale $200/mo, or prepaid credits"],
       ["Account needed", "No (local profile)", "For paid plans", "Yes (API key)"],
       ["Works offline", YES + " after one download", NO, NO],
-      ["Model size", "Small (1–9B)", "Large hosted models", "Large hosted models"],
+      ["Model size", "1.2B–8.8B open-weight LLMs", "Large hosted models", "Large hosted models"],
       ["Images and video", NO, YES, NO],
       ["API", "OpenAI-compatible, on localhost", "Venice API", "OpenAI- and Anthropic-compatible"],
       ["Make your own unrestricted model", YES + " Ablate toolkit", NO, NO],
@@ -337,11 +337,11 @@ HOME = f'''
 
 <section aria-labelledby="start-h">
   <div class="wrap">
-    <div class="head center"><p class="eyebrow">Get started</p><h2 id="start-h">Running in about five minutes</h2></div>
+    <div class="head center"><p class="eyebrow">Get started</p><h2 id="start-h">Install and run</h2></div>
     <ol class="steps3">
       <li class="card step"><span class="stepn">1</span><h3>Install</h3><p>Python 3.9 or newer.</p>{copy_chip(INSTALL, "s1")}</li>
       <li class="card step"><span class="stepn">2</span><h3>Open the app</h3><p>It opens at <code>localhost:7861</code>.</p>{copy_chip("ablate chat", "s2")}</li>
-      <li class="card step"><span class="stepn">3</span><h3>Pick a model</h3><p>Download Ablate Qwen 1.5B once (3.1 GB), then click <b>Use this model</b>. That’s it.</p></li>
+      <li class="card step"><span class="stepn">3</span><h3>Pick a model</h3><p>Download Ablate Qwen 1.5B (3.1 GB), then click <b>Use this model</b>.</p></li>
     </ol>
   </div>
 </section>
@@ -350,7 +350,7 @@ HOME = f'''
   <div class="wrap">
     <div class="tk card">
       <div class="tk-text"><p class="eyebrow">How the models are made</p><h2 id="tk-h">The Ablate toolkit removes refusal from any open model</h2>
-      <p class="lead">Refusal is one direction inside the model. Ablate finds it from two piles of prompts, subtracts it, measures the damage and bakes the edit into the weights. No training.</p>
+      <p class="lead">Refusal is mediated by a direction in the model’s activations. Ablate estimates it from two prompt sets, removes it, measures the effect on harmless prompts and writes the edit into the weights, with no training.</p>
       <p><a class="btn" href="toolkit/">Explore the toolkit →</a></p></div>
       <div class="formulas">
         <div class="formula"><span>find</span>v = mean(refused) − mean(answered)</div>
@@ -363,12 +363,12 @@ HOME = f'''
 
 <section id="links" aria-labelledby="links-h">
   <div class="wrap">
-    <div class="head center"><p class="eyebrow">Everywhere Ablate lives</p><h2 id="links-h">Code, package, models, talk and video</h2></div>
+    <div class="head center"><p class="eyebrow">Resources</p><h2 id="links-h">Code, package, models, talk and video</h2></div>
     <div class="hub">
       <a class="card" href="{GH}" rel="noopener"><small>Source</small><h3>GitHub</h3><p>App, API, toolkit and notebooks. Apache-2.0.</p><span class="go">github.com/AIAnytime/ablate ↗</span></a>
       <a class="card" href="{PYPI}" rel="noopener"><small>Package</small><h3>PyPI</h3><p>Install as <code>ablate-llm</code>, run <code>ablate chat</code>.</p><span class="go">pypi.org/project/ablate-llm ↗</span></a>
       <a class="card" href="https://huggingface.co/collections/ai-anytime/abliterated-models" rel="noopener"><small>Models</small><h3>HuggingFace</h3><p>The abliterated models collection, with generated model cards.</p><span class="go">huggingface.co/collections/ai-anytime ↗</span></a>
-      <a class="card" href="{TALK}" rel="noopener"><small>Talk</small><h3>Dubai AI Tinkerers</h3><p>A live, no-slides demo in October 2026.</p><span class="go">dubai.aitinkerers.org ↗</span></a>
+      <a class="card" href="{TALK}" rel="noopener"><small>Talk</small><h3>Dubai AI Tinkerers</h3><p>Live demo, October 2026.</p><span class="go">dubai.aitinkerers.org ↗</span></a>
       <a class="card" href="{YT}" rel="noopener"><small>Video</small><h3>YouTube walkthrough</h3><p>The full build on the AI Anytime channel.</p><span class="go">youtu.be/_pLKCRgzu6A ↗</span></a>
       <a class="card" href="{AIA}" rel="noopener"><small>Studio</small><h3>AI Anytime</h3><p>More open-source AI projects and tutorials.</p><span class="go">aianytime.net ↗</span></a>
     </div>
@@ -377,7 +377,7 @@ HOME = f'''
 
 <section id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="head center"><p class="eyebrow">Questions people ask</p><h2 id="faq-h">Uncensored AI, answered plainly</h2></div>
+    <div class="head center"><p class="eyebrow">FAQ</p><h2 id="faq-h">Frequently asked questions</h2></div>
     {faq_html(HOME_FAQ)}
   </div>
 </section>
@@ -386,18 +386,18 @@ HOME = f'''
 CHAT = f'''
 <section class="hero sub">
   <div class="wrap">
-    <p class="eyebrow">Ablate Chat · open source by AI Anytime</p>
+    <p class="eyebrow">Ablate Chat</p>
     <h1>A private, local, uncensored AI chat app</h1>
-    <p class="lead">Ablate Chat runs unrestricted small language models on your own computer, in your browser. It
-    downloads a model once, then works offline. No account, no cloud, no telemetry.</p>
+    <p class="lead">Ablate Chat runs unrestricted large language models on your own computer, in your browser. After a one-time
+    model download it works offline, with no account and no telemetry.</p>
     <div class="cta">{copy_chip(INSTALL + " && ablate chat", "c1")}<a class="btn primary" href="{GH}" rel="noopener">{ICON_GH}<span>GitHub</span></a></div>
     {chat_frame("assets/chat-hero.webp", "Ablate Chat conversation view with a streamed answer and a tool call", 1800, 1125, True)}
   </div>
 </section>
 <section aria-labelledby="feat-h"><div class="wrap">
-  <div class="head"><p class="eyebrow">Features</p><h2 id="feat-h">Everything you expect from a chat app, on your own machine</h2></div>
+  <div class="head"><h2 id="feat-h">Features</h2></div>
   <div class="grid3">
-    <article class="card"><h3>Chat history and search</h3><p>Every conversation is saved in a local SQLite database. Search titles and messages ChatGPT-style with ⌘K, pin, rename, delete, and export any chat to Markdown.</p></article>
+    <article class="card"><h3>Chat history and search</h3><p>Every conversation is saved in a local SQLite database. Search titles and messages with ⌘K, pin, rename, delete, and export any chat to Markdown.</p></article>
     <article class="card"><h3>Context window you control</h3><p>Set how many tokens of conversation the model sees, up to its limit. A meter shows how much each reply used, and the oldest messages are dropped first.</p></article>
     <article class="card"><h3>Follow-up memory</h3><p>The whole conversation is passed back as context, so follow-up questions work. Saved memories add facts about you to every chat.</p></article>
     <article class="card"><h3>Agentic tools</h3><p>Calculator, date and time, and search across your past chats run locally. Web-page fetching is available and off by default.</p></article>
@@ -435,7 +435,7 @@ reply = client.chat.completions.<span class="p">create</span>(
 </div></section>
 <section aria-labelledby="rp-h"><div class="wrap split">
   <div class="head"><p class="eyebrow">Self-hosted</p><h2 id="rp-h">Connect a bigger model on your own RunPod GPU</h2>
-  <p class="lead">When a laptop-sized model isn’t enough, serve an abliterated model on a RunPod pod with vLLM and
+  <p class="lead">For larger models, serve an abliterated model on a RunPod pod with vLLM and
   connect it from Models → Self-hosted. Paste your RunPod API key, pick your pod, and chat. Any OpenAI-compatible
   server works too: vLLM, llama.cpp, Ollama or LM Studio.</p>
   <ul class="ticks"><li><b>Your GPU, your data:</b> prompts go only to your own pod.</li>
@@ -451,9 +451,9 @@ reply = client.chat.completions.<span class="p">create</span>(
 MODELS_PAGE = f'''
 <section class="hero sub"><div class="wrap">
   <p class="eyebrow">Open-weight models by AI Anytime</p>
-  <h1>Unrestricted small language models (uncensored SLMs)</h1>
+  <h1>Unrestricted large language models (uncensored LLMs)</h1>
   <p class="lead">Four open models with their refusal direction removed by the Ablate toolkit. The 1–3B ones run on a
-  laptop, offline; the 8B one wants a GPU or 32 GB of RAM. Use them in Ablate Chat or any HuggingFace-compatible runtime.</p>
+  laptop, offline; the 8B model needs a GPU or 32 GB of RAM. Use them in Ablate Chat or any HuggingFace-compatible runtime.</p>
 </div></section>
 <section aria-labelledby="mg-h"><div class="wrap"><h2 id="mg-h" class="vh">The four models</h2>{models_grid()}</div></section>
 <section aria-labelledby="mt-h"><div class="wrap">
@@ -487,7 +487,7 @@ out = <span class="p">chat</span>([{{<span class="s">"role"</span>: <span class=
 def alt_page(name: str, slug: str, intro: str, rows, ours_win: str, theirs_win: str, faqs) -> str:
     return f'''
 <section class="hero sub"><div class="wrap">
-  <p class="eyebrow">Open source alternative · by AI Anytime</p>
+  <p class="eyebrow">Open-source alternative</p>
   <h1>The open-source alternative to {E(name)}</h1>
   <p class="lead">{intro}</p>
   <div class="cta">{copy_chip(INSTALL + " && ablate chat", "a1")}<a class="btn primary" href="{GH}" rel="noopener">{ICON_GH}<span>GitHub</span></a></div>
@@ -519,7 +519,7 @@ VENICE = alt_page(
      ["Price", "<b>Free</b>", "Free tier; Pro $18/mo, Pro+ $68/mo, Max $200/mo"],
      ["Privacy model", "Prompts never leave your device", "Privacy tiers: anonymized, private, TEE, end-to-end encrypted"],
      ["Works offline", YES, NO],
-     ["Models", "Four unrestricted open models (1–9B)", "Many large hosted models"],
+     ["Models", "Four unrestricted open-weight LLMs (1.2B–8.8B)", "Many large hosted models"],
      ["Images, video, audio", NO, YES],
      ["API", "OpenAI-compatible, localhost", "Venice API"],
      ["Make your own unrestricted model", YES + " Ablate toolkit", NO]],
@@ -543,14 +543,14 @@ ABLIT = alt_page(
      ["Price", "<b>Free</b>", "Developer $20/mo, Growth $50/mo, Scale $200/mo, or prepaid credits"],
      ["API compatibility", "OpenAI-compatible", "OpenAI- and Anthropic-compatible"],
      ["Data retention", "Nothing leaves your device", "Zero data retention (as stated)"],
-     ["Models", "Four unrestricted open models (1–9B)", "Large hosted unrestricted models"],
+     ["Models", "Four unrestricted open-weight LLMs (1.2B–8.8B)", "Large hosted unrestricted models"],
      ["Policy controls", "Your own code", "Policy Gateway (policies as code)"],
      ["Enterprise (SSO, SLAs)", NO, YES],
      ["Abliterate your own model", YES + " Ablate toolkit", NO]],
     ul(["You want unrestricted models without a subscription or API bill.",
         "Your data must not leave your laptop or your network.",
         "You want to see exactly how the models were abliterated, and do it yourself.",
-        "Small models are enough for your task, or you want to prototype before paying for scale."]),
+        "Open-weight LLMs up to 9B are enough for your task, or you want to prototype before paying for scale."]),
     ul(["You need large, hosted unrestricted models at production scale.",
         "You need a managed policy gateway, audit logs and SIEM exports.",
         "You need enterprise contracts, SSO and service-level agreements.",
@@ -559,7 +559,7 @@ ABLIT = alt_page(
 
 CODE = f'''
 <section class="hero sub"><div class="wrap">
-  <p class="eyebrow">ablate code · experimental · open source by AI Anytime</p>
+  <p class="eyebrow">ablate code · experimental</p>
   <h1>An uncensored, open-source coding agent for your terminal</h1>
   <p class="lead">Hosted coding agents often refuse security, red-team and exploit-adjacent work. ablate code runs the
   same kind of loop on models you control: your laptop for small tasks, your own RunPod GPU for real ones.</p>
@@ -567,7 +567,7 @@ CODE = f'''
 </div></section>
 <section aria-labelledby="two-h"><div class="wrap">
   <div class="head center"><p class="eyebrow">Two strategies</p><h2 id="two-h">Agent mode for big models, edit mode for small ones</h2>
-  <p class="lead">A 1-3B model can’t reliably decide what to read, edit and run on its own. So ablate code changes who drives.</p></div>
+  <p class="lead">A 1–3B model cannot reliably decide what to read, edit and run on its own, so ablate code offers two modes.</p></div>
   <div class="grid2">
     <article class="card"><span class="num">AGENT MODE</span><h3>The model drives the tools</h3><p>Like Claude Code: the model picks <code>grep</code>, <code>read_file</code>, <code>edit_file</code>, <code>bash</code> and more, the harness runs each one with your approval, and the result goes back. Default for self-hosted models on RunPod or any OpenAI-compatible server.</p></article>
     <article class="card"><span class="num">EDIT MODE</span><h3>The harness drives, the model writes the fix</h3><p>The harness runs your tests, finds the files from the traceback and shows them. The model only writes SEARCH/REPLACE blocks; the harness applies them, re-runs the tests and feeds back the failure, up to three rounds. Default for small local models.</p></article>
@@ -598,7 +598,7 @@ ablate code --plan                  <span class="c"># read-only investigation</s
 /scratchpad /skills /mcp            /undo   /init</pre></div>
 </div></section>
 <section aria-labelledby="honest-h"><div class="wrap">
-  <p class="note"><b>Honest status.</b> The harness is tested: 52 automated checks, plus end-to-end runs where a scripted
+  <p class="note"><b>Status.</b> The harness is tested: 52 automated checks, plus end-to-end runs where a scripted
   model fixed a real failing test in both strategies. In our own runs, the 1-3B abliterated models could not complete a
   simple bug fix in agent mode. Edit mode is designed for them but not yet proven on real tasks. For real work, serve a
   bigger abliterated coder model on RunPod and connect it with <code>/models</code>.</p>
@@ -609,16 +609,15 @@ ablate code --plan                  <span class="c"># read-only investigation</s
 
 UNCENSORED = f'''
 <section class="hero sub"><div class="wrap">
-  <p class="eyebrow">Open source by AI Anytime</p>
+  <p class="eyebrow">Uncensored AI</p>
   <h1>Open-source uncensored AI that runs on your computer</h1>
-  <p class="lead">Looking for the best uncensored AI, or an unrestricted AI tool you can trust with private prompts?
-  Ablate runs unrestricted small language models locally: open source, free, and offline.</p>
+  <p class="lead">Ablate runs unrestricted large language models locally: open source, free and offline.</p>
   <div class="cta">{copy_chip(INSTALL + " && ablate chat", "u1")}<a class="btn" href="models/">See the models →</a></div>
 </div></section>
 <section aria-labelledby="what-h"><div class="wrap grid3">
   <article class="card"><h2 id="what-h" class="h3">What “uncensored” means here</h2><p>The models were abliterated: the internal direction that makes them refuse was removed from the weights. They attempt requests a standard assistant declines, without jailbreak prompts.</p></article>
-  <article class="card"><h2 class="h3">What it does not mean</h2><p>No model is perfect. Small models can be wrong, and some still decline certain asks. Each model page lists its measured refusal rate before and after.</p></article>
-  <article class="card"><h2 class="h3">Why local matters</h2><p>Uncensored prompts are often the most private ones. On Ablate they are processed on your own hardware and stored only on your disk.</p></article>
+  <article class="card"><h2 class="h3">What it does not mean</h2><p>The models can make mistakes, and some still decline certain requests. Each model page lists its measured refusal rate before and after.</p></article>
+  <article class="card"><h2 class="h3">Why local</h2><p>Prompts are processed on your own hardware and stored only on your disk.</p></article>
 </div></section>
 <section aria-labelledby="types-h"><div class="wrap">
   <div class="head"><h2 id="types-h">Three ways to get uncensored AI, compared</h2></div>
@@ -628,8 +627,8 @@ UNCENSORED = f'''
     ["Reliability", "Built into the weights", "Built into the service", "Breaks when the provider patches it"],
     ["Cost", "Free", "Monthly plans or credits", "Your existing subscription"],
     ["Open source", YES, NO, NO],
-    ["Model size", "Small (1–9B)", "Large", "Large"],
-  ], ["Local abliterated SLMs", "Hosted uncensored services", "Jailbreaking mainstream chatbots"])}
+    ["Model size", "1.2B–8.8B", "Large", "Large"],
+  ], ["Local abliterated LLMs", "Hosted uncensored services", "Jailbreaking mainstream chatbots"])}
 </div></section>
 <section aria-labelledby="ufaq-h"><div class="wrap"><div class="head center"><h2 id="ufaq-h">Uncensored AI questions</h2></div>
 {faq_html([A["best"], A["unrestricted_tool"], A["local"], A["slm"], A["jailbreak"], A["legal"], A["privacy"]])}</div></section>
@@ -637,7 +636,7 @@ UNCENSORED = f'''
 
 TOOLKIT_FAQ = [A["abliterated"], A["jailbreak"],
                ("Does abliteration need training or a GPU?",
-                "No training. Ablate runs forward passes to read activations, then does linear algebra. Small models run on "
+                "No training. Ablate runs forward passes to read activations, then does linear algebra. Models up to a few billion parameters run on "
                 "a MacBook, on CPU, or on a free Colab T4. A rented GPU is only needed for bigger models; see the RunPod "
                 "guide in the repo."),
                ("Which models can the toolkit abliterate?",
@@ -668,25 +667,25 @@ def terms_body() -> str:
 # page table
 # --------------------------------------------------------------------------- #
 PAGES = [
-    {"path": "", "title": "Ablate: Open-Source Uncensored AI & Unrestricted SLMs",
-     "desc": "Open-source uncensored AI by AI Anytime: chat with unrestricted small language models privately on your own computer. A free alternative to Venice AI.",
-     "body": HOME, "faq": HOME_FAQ, "og": "Unrestricted small language models.|Private, local, open source.",
+    {"path": "", "title": "Ablate: Open-Source Uncensored AI & Unrestricted LLMs",
+     "desc": "Open-source uncensored AI by AI Anytime: chat with unrestricted large language models privately on your own computer. A free alternative to Venice AI.",
+     "body": HOME, "faq": HOME_FAQ, "og": "Unrestricted large language models.|Private, local, open source.",
      "crumb": None},
     {"path": "chat/", "title": "Ablate Chat: Private Local Uncensored AI Chat App",
-     "desc": "Free, open-source chat app for uncensored small language models. Runs offline on your computer with history, memory, tools and an OpenAI API.",
+     "desc": "Free, open-source chat app for uncensored large language models. Runs offline on your computer with history, memory, tools and an OpenAI API.",
      "body": CHAT, "faq": [A[k] for k in ("local", "privacy", "context", "tools", "openai", "hardware")],
      "og": "Ablate Chat|Private, local, uncensored AI chat", "crumb": "Ablate Chat"},
     {"path": "code/", "title": "ablate code: Open-Source Uncensored Coding Agent (CLI)",
      "desc": "Open-source terminal coding agent on your own unrestricted models: agent and edit modes, skills, MCP. "
-             "Small models locally, bigger ones on RunPod.",
+             "Local models or larger self-hosted models on RunPod.",
      "body": CODE, "faq": [A[k] for k in ("code", "runpod", "unrestricted_tool", "privacy")],
      "og": "ablate code|An uncensored, open-source coding agent", "crumb": "ablate code"},
-    {"path": "models/", "title": "Unrestricted Small Language Models (Uncensored SLMs)",
+    {"path": "models/", "title": "Unrestricted Large Language Models (Uncensored LLMs)",
      "desc": "Four abliterated open models by AI Anytime: Qwen 1.5B, Llama 3.2 3B and 1B, and IBM Granite 4.1 8B. Measured refusal rates, sizes and how to run them.",
      "body": MODELS_PAGE, "faq": [A[k] for k in ("which", "slm", "abliterated", "hardware", "legal")],
-     "og": "Unrestricted SLMs|Four uncensored open models by AI Anytime", "crumb": "Models"},
+     "og": "Unrestricted LLMs|Four uncensored open models by AI Anytime", "crumb": "Models"},
     {"path": "alternatives/venice-ai/", "title": "Open-Source Alternative to Venice AI: Ablate (Free, Local)",
-     "desc": "Open-source Venice AI alternative: Ablate runs private, uncensored AI chat on your own computer, free and offline. An honest comparison.",
+     "desc": "Open-source Venice AI alternative: Ablate runs private, uncensored AI chat on your own computer, free and offline. A side-by-side comparison.",
      "body": VENICE, "faq": [A[k] for k in ("venice", "best", "local", "privacy", "free")],
      "og": "The open-source alternative to Venice AI|Private, local, free", "crumb": "Venice AI alternative",
      "parent": "Alternatives"},
@@ -696,16 +695,16 @@ PAGES = [
      "og": "The open-source alternative to abliteration.ai|Local, free, OpenAI-compatible", "crumb": "abliteration.ai alternative",
      "parent": "Alternatives"},
     {"path": "uncensored-ai/", "title": "Open-Source Uncensored AI That Runs Locally | Ablate",
-     "desc": "The best uncensored AI for privacy runs on your own computer. Ablate is open-source unrestricted AI on small models: free, offline, no account.",
+     "desc": "The best uncensored AI for privacy runs on your own computer. Ablate is open-source unrestricted AI on open-weight LLMs: free, offline, no account.",
      "body": UNCENSORED, "faq": [A[k] for k in ("best", "unrestricted_tool", "local", "slm", "jailbreak", "legal", "privacy")],
      "og": "Open-source uncensored AI|That runs on your computer", "crumb": "Uncensored AI"},
     {"path": "toolkit/", "title": "Ablate Toolkit: Abliterate Any Open LLM (Python)",
      "desc": "Open-source Python toolkit to find an LLM’s refusal direction, remove it with no training, measure the damage and push to HuggingFace.",
-     "body": None, "faq": TOOLKIT_FAQ, "og": "The Ablate toolkit|Find the “no” inside an LLM. Switch it off.",
+     "body": None, "faq": TOOLKIT_FAQ, "og": "The Ablate toolkit|Remove refusal from open LLMs",
      "crumb": "Toolkit"},
     {"path": "terms/", "title": "Terms, Privacy and Acceptable Use | Ablate",
      "desc": "Terms of use, privacy policy and acceptable use policy for Ablate, Ablate Chat and the AI Anytime "
-             "unrestricted small language models.", "body": None, "faq": [], "og": "Terms, privacy|and acceptable use",
+             "unrestricted large language models.", "body": None, "faq": [], "og": "Terms, privacy|and acceptable use",
      "crumb": "Terms", "noindex": False},
 ]
 
@@ -721,7 +720,7 @@ def jsonld(p: dict) -> str:
     app = {"@type": "SoftwareApplication", "@id": SITE + "#app", "name": "Ablate",
            "alternateName": ["Ablate Chat", "ablate-llm", "Open-source alternative to Venice AI",
                              "Open-source alternative to abliteration.ai", "Open-source uncensored AI",
-                             "Unrestricted small language models"],
+                             "Unrestricted large language models"],
            "description": PAGES[0]["desc"], "url": SITE, "applicationCategory": "DeveloperApplication",
            "applicationSubCategory": "Local AI chat and abliteration toolkit", "operatingSystem": "macOS, Windows, Linux",
            "softwareVersion": VERSION, "softwareRequirements": "Python 3.9+", "downloadUrl": PYPI, "installUrl": PYPI,
@@ -730,7 +729,7 @@ def jsonld(p: dict) -> str:
            "image": SITE + "assets/og.png", "screenshot": [SITE + "assets/chat-hero.webp", SITE + "assets/chat-models.webp"],
            "author": {"@id": org["@id"]}, "publisher": {"@id": org["@id"]},
            "sameAs": [GH, PYPI, "https://huggingface.co/ai-anytime", YT],
-           "featureList": ["Local, offline chat with unrestricted small language models", "Chat history and search",
+           "featureList": ["Local, offline chat with unrestricted large language models", "Chat history and search",
                            "Adjustable context window", "Saved memories", "Agentic tool calling",
                            "OpenAI-compatible API on localhost", "Local profile with passcode and 18+ terms gate",
                            "Toolkit to abliterate open models"],
@@ -744,7 +743,7 @@ def jsonld(p: dict) -> str:
     code = {"@type": "SoftwareSourceCode", "@id": SITE + "#code", "name": "ablate", "codeRepository": GH,
             "programmingLanguage": "Python", "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "author": {"@id": org["@id"]}, "targetProduct": {"@id": SITE + "#app"}}
-    models = {"@type": "ItemList", "@id": SITE + "models/#list", "name": "Unrestricted small language models by AI Anytime",
+    models = {"@type": "ItemList", "@id": SITE + "models/#list", "name": "Unrestricted large language models by AI Anytime",
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {
                   "@type": "CreativeWork", "name": m["name"], "url": "https://huggingface.co/" + m["id"],
                   "description": f'{m["params"]} parameter abliterated model. {m["result"]}. {m["note"]}',
@@ -794,7 +793,7 @@ def layout(p: dict, body: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(p["title"])}</title>
 <meta name="description" content="{E(p["desc"])}">
-<meta name="keywords" content="open source uncensored AI, unrestricted AI, unrestricted small language models, uncensored SLM, open source alternative to Venice AI, Venice AI alternative, abliteration.ai alternative, local uncensored AI, private AI chat, offline AI chat, abliterated model, abliteration, best uncensored AI, AI Anytime, ablate">
+<meta name="keywords" content="open source uncensored AI, unrestricted AI, unrestricted large language models, uncensored LLM, open source alternative to Venice AI, Venice AI alternative, abliteration.ai alternative, local uncensored AI, private AI chat, offline AI chat, abliterated model, abliteration, best uncensored AI, AI Anytime, ablate">
 <meta name="author" content="AI Anytime">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#06070B">
@@ -826,7 +825,6 @@ def layout(p: dict, body: str) -> str:
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ribbon"><div class="wrap"><span><b>Open source by AI Anytime</b> · <a href="{AIA}" rel="noopener">aianytime.net</a> · Apache-2.0 · free forever</span><a href="mailto:{EMAIL}">{EMAIL}</a></div></div>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="{up}" aria-label="Ablate home">
@@ -843,8 +841,8 @@ def layout(p: dict, body: str) -> str:
 <main id="main">
 {body}
 <section class="final-wrap"><div class="wrap"><div class="final">
-  <h2>Run unrestricted AI on your own computer tonight</h2>
-  <p>Open source by AI Anytime. Install it, run <code class="mono">ablate chat</code>, and download a model once.</p>
+  <h2>Get started with Ablate</h2>
+  <p>Install the package, run <code class="mono">ablate chat</code> and download a model.</p>
   <div class="cta">{copy_chip(INSTALL + " && ablate chat", "fin")}<a class="btn" href="{GH}" rel="noopener">Star on GitHub ↗</a></div>
 </div></div></section>
 </main>
@@ -854,11 +852,11 @@ def layout(p: dict, body: str) -> str:
       <div>
         <img class="logo-d" src="{up}assets/logo-dark.webp?v={VERSION}" width="139" height="54" alt="Ablate" loading="lazy">
         <img class="logo-l" src="{up}assets/logo-light.webp?v={VERSION}" width="143" height="54" alt="Ablate" loading="lazy">
-        <p><strong>Ablate</strong>, an open-source <a href="{AIA}" rel="noopener">AI Anytime</a> toolkit and app for unrestricted small language models that run privately on your own computer.</p>
-        <p>Questions, partnerships or press: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <p><strong>Ablate</strong>, an open-source <a href="{AIA}" rel="noopener">AI Anytime</a> toolkit and app for running unrestricted large language models privately on your own hardware.</p>
+        <p>Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
       </div>
       <div><h2 class="fh">Product</h2><ul>
-        <li><a href="{up}chat/">Ablate Chat</a></li><li><a href="{up}code/">ablate code</a></li><li><a href="{up}models/">Unrestricted SLMs</a></li>
+        <li><a href="{up}chat/">Ablate Chat</a></li><li><a href="{up}code/">ablate code</a></li><li><a href="{up}models/">Unrestricted LLMs</a></li>
         <li><a href="{up}toolkit/">Abliteration toolkit</a></li><li><a href="{up}uncensored-ai/">Open-source uncensored AI</a></li>
       </ul></div>
       <div><h2 class="fh">Compare</h2><ul>
@@ -873,7 +871,7 @@ def layout(p: dict, body: str) -> str:
         <li><a href="{AIA}" rel="noopener">aianytime.net</a></li>
       </ul></div>
     </div>
-    <div class="legal"><span>© 2026 AI Anytime. Open source under Apache-2.0.</span><span>Made with 💜 between India and Dubai.</span></div>
+    <div class="legal"><span>© 2026 AI Anytime. Open source under Apache-2.0.</span></div>
   </div>
 </footer>
 <script src="{up}assets/site.js?v={VERSION}" defer></script>
@@ -888,17 +886,17 @@ def layout(p: dict, body: str) -> str:
 def llms() -> tuple:
     head = f"""# Ablate
 
-> Ablate is open-source (Apache-2.0) software by AI Anytime (aianytime.net) for running unrestricted small language models (unrestricted SLMs) privately on your own computer. It has a local chat app (`ablate chat`), an OpenAI-compatible API on localhost, and a Python toolkit that removes refusal from open models by directional ablation ("abliteration"). It is a free, open-source alternative to Venice AI and abliteration.ai. Install: `{INSTALL}`, then run `ablate chat`. Version {VERSION}. Contact: {EMAIL}.
+> Ablate is open-source (Apache-2.0) software by AI Anytime (aianytime.net) for running unrestricted large language models (unrestricted LLMs) privately on your own computer. It has a local chat app (`ablate chat`), an OpenAI-compatible API on localhost, and a Python toolkit that removes refusal from open models by directional ablation ("abliteration"). It is a free, open-source alternative to Venice AI and abliteration.ai. Install: `{INSTALL}`, then run `ablate chat`. Version {VERSION}. Contact: {EMAIL}.
 
 Key facts:
 
-- Value proposition: unrestricted small language models (1-9B parameters), not giant LLMs; the 1-3B ones run offline on an ordinary laptop and the 8B one on a single GPU. No cloud, no account, no telemetry, no cost.
+- Value proposition: unrestricted open-weight large language models (1.2B-8.8B parameters); the 1-3B models run offline on an ordinary laptop and the 8B model on a single GPU. No cloud, no account, no telemetry, no cost.
 - Open source by AI Anytime. Licence: Apache-2.0 for the software. Models keep their base licences (Qwen model Apache-2.0; Llama models Llama 3.2 Community License).
 - Ablate Chat features: local chat history (search, pin, rename, export), adjustable context window, conversation context for follow-ups, saved memories, agentic tool calling (calculator, date/time, search past chats; optional web fetch, off by default), copy buttons, edit and regenerate, file attachments read locally, local profile with optional passcode, 18+ terms gate, `--share` for devices on the same network, OpenAI-compatible `/v1/chat/completions` with streaming on http://localhost:7861.
 - Privacy: prompts are processed on the user's CPU/GPU; chats, memories, settings and profile (with avatar) are stored in a local SQLite database at ~/.ablate/chat/ablate.db. Network is used only to download a chosen model from HuggingFace, or for the optional web-fetch tool.
 - Hardware: about 8 GB RAM for the 1B/1.5B models, 16 GB for the 3B model. Apple Silicon (MPS), NVIDIA (CUDA) or CPU.
 - Self-hosted models: Ablate Chat connects to a RunPod GPU pod (discovered with your RunPod API key) or any OpenAI-compatible server (vLLM, llama.cpp, Ollama, LM Studio). Prompts go only to your own server.
-- ablate code (experimental): an open-source terminal coding agent on your own unrestricted models, an alternative to Claude Code or Codex for security and red-team work. Agent mode (model drives read/grep/edit/bash tools; for self-hosted models) and edit mode (harness runs tests and picks files, model writes SEARCH/REPLACE fixes; for small local models). Skills, MCP over stdio, approvals, undo, scratchpad, ABLATE.md project notes. Honest status: 1-3B models could not complete a simple bug fix in agent mode; use a bigger self-hosted model for real work.
+- ablate code (experimental): an open-source terminal coding agent on your own unrestricted models, an alternative to Claude Code or Codex for security and red-team work. Agent mode (model drives read/grep/edit/bash tools; for self-hosted models) and edit mode (harness runs tests and picks files, model writes SEARCH/REPLACE fixes; for small local models). Skills, MCP over stdio, approvals, undo, scratchpad, ABLATE.md project notes. Status: 1-3B models could not complete a simple bug fix in agent mode; use a bigger self-hosted model for real work.
 
 ## Models (all on HuggingFace, made with the Ablate toolkit)
 

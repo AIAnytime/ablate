@@ -191,11 +191,6 @@ footer{border-top:1px solid var(--line);padding-block:48px 36px;margin-top:40px}
 /* ---- additions for the multi-page site ---- */
 .skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px}
 .skip:focus{left:12px}
-.ribbon{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 22%,var(--bg)),color-mix(in srgb,var(--blue) 14%,var(--bg)));border-bottom:1px solid var(--line);font:500 .74rem/1.4 "Geist Mono",monospace;color:var(--muted)}
-.ribbon .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:7px}
-.ribbon b{color:var(--text);font-weight:600}
-.ribbon a{color:var(--soft);text-decoration:none}
-.ribbon a:hover{text-decoration:underline}
 .links{gap:18px}
 .links a[aria-current="page"]{color:var(--text)}
 .crumbs{display:flex;gap:8px;flex-wrap:wrap;padding-top:18px;font:.78rem "Geist Mono",monospace;color:var(--muted)}
@@ -259,7 +254,6 @@ table.compare{width:100%;border-collapse:collapse;font-size:.93rem;min-width:640
 }
 @media (max-width:640px){
   .grid2,.grid3,.grid4,.models,.steps3{grid-template-columns:1fr}
-  .ribbon a[href^="mailto"]{display:none}
 }
 
 /* ================= design layer (v0.4 redesign) ================= */
