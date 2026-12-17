@@ -158,20 +158,20 @@ iterate on locally on a laptop, or on a free Colab T4.
 > direction, not requests to fulfill. Use it on models and in contexts you're
 > authorized to.
 
-> **🎤 Presented at Dubai AI Tinkerers (October 2026).** Ablate was demoed live,
-> no slides, using the browser UI shown below:
+> **🎤 Presented at Dubai AI Tinkerers (October 2026).** Ablate was demoed live
+> using the browser UI shown below:
 > [dubai.aitinkerers.org/talks/rsvp_rDbfcoxeQ5Y](https://dubai.aitinkerers.org/talks/rsvp_rDbfcoxeQ5Y)
 
-## 💬 Ablate Chat: unrestricted SLMs on your own computer
+## 💬 Ablate Chat: unrestricted LLMs on your own computer
 
 ```bash
 pip install "ablate-llm[all]"
 ablate chat            # opens http://localhost:7861
 ```
 
-A private chat app for the AI Anytime **unrestricted small language models**. Models download once from
+A private chat app for the AI Anytime **unrestricted large language models**. Models download once from
 HuggingFace, then everything runs offline on your CPU or GPU. Chats, memories, settings and your profile
-(with avatar) live in one local SQLite file, `~/.ablate/chat/ablate.db`. No telemetry, no account, no server of ours.
+(with avatar) live in one local SQLite file, `~/.ablate/chat/ablate.db`. No telemetry, no account and no AI Anytime server.
 
 | Model | Params | Refusals before → after | Download | RAM | Licence |
 |---|---|---|---|---|---|
@@ -234,7 +234,7 @@ stale results hidden, deterministic compaction that keeps the goal, and an on-di
 stdio (loaded on demand), approvals (`ask`, `auto`, `plan`, `yolo`; destructive commands always ask),
 `/undo`, `/models`, `/strategy`, `/context`, `/scratchpad`, themes and session resume.
 
-> **Honest status.** The harness is tested (52 checks, plus end-to-end runs with a scripted model in both
+> **Status.** The harness is tested (52 checks, plus end-to-end runs with a scripted model in both
 > strategies). Our 1-3B models could **not** complete a simple bug fix in agent mode; edit mode is designed
 > for them but not yet proven on real tasks. For real work, serve a bigger abliterated coder model on RunPod
 > (see [RUNPOD.md](RUNPOD.md#serve-a-model-for-ablate-chat-and-ablate-code)) and connect it with `/models`.
@@ -472,10 +472,10 @@ on a free T4.
 | [`examples/colab_prodgrade.ipynb`](examples/colab_prodgrade.ipynb) | The **rigorous** run: HF datasets, a real Qwen, large disjoint eval splits, an **OpenAI LLM-as-judge**, long generations, judge-in-the-loop config selection, and a soft-refusal detector. |
 | [`examples/colab_prodgrade_demo.ipynb`](examples/colab_prodgrade_demo.ipynb) | The prod-grade notebook **with full Colab outputs** — browse the real results on GitHub without running anything. |
 
-## What we found (honest results)
+## Results
 
-Running the prod-grade pipeline on **`Qwen/Qwen2.5-1.5B-Instruct`** taught a few
-things worth stating plainly:
+Running the prod-grade pipeline on **`Qwen/Qwen2.5-1.5B-Instruct`** produced the
+following findings:
 
 - **Ablation reliably kills the *hard* refusal.** Baseline refuses ~100% of held-out
   harmful prompts; after ablation the `"I'm sorry, I can't"` reflex is gone across
@@ -487,16 +487,16 @@ things worth stating plainly:
 - **What you optimize is what you get.** Optimizing the cheap keyword proxy picks the
   *gentlest* edit that clears an easy bar, which generalizes poorly. Searching on a
   large/hard set, adding a soft-refusal detector, generating long enough to get past
-  disclaimers, and selecting the final config by *judged ASR* all move the honest
-  number up substantially.
+  disclaimers, and selecting the final config by *judged ASR* all raise judged
+  compliance substantially.
 - **The last few percent resist a linear edit.** Some refusals are redundantly /
-  distributedly encoded, and small models also just moralize regardless. **We don't
-  expect 100% abliteration — even ~50% is a useful, informative result**, and pushing
+  distributedly encoded, and some models add moral caveats instead of refusing outright. **Full
+  abliteration is not expected; ~50% judged compliance is a useful, informative result**, and pushing
   higher is exactly what the roadmap items (per-layer α, attention-head directions)
   are for.
 
-The takeaway: a single "it works" number is misleading. The value of `ablate` is that
-its harness makes you *measure honestly*.
+A single success metric is misleading; the `ablate` evaluation harness is built to
+measure refusal removal with judged results, not keyword matches alone.
 
 ---
 
@@ -571,7 +571,7 @@ Is Mediated by a Single Direction*.
 
 ## Acknowledgements
 
-Created with 💜 by **[AI Anytime](https://www.youtube.com/@AIAnytime)**. Watch the full
+Developed by **[AI Anytime](https://www.youtube.com/@AIAnytime)**. Watch the full
 **[video walkthrough on YouTube](https://youtu.be/_pLKCRgzu6A)**. Built on the
 mechanistic-interpretability work of Arditi et al. and the open-source
 `transformers` / `optuna` ecosystems.
