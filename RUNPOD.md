@@ -33,7 +33,7 @@ In the RunPod console → **Pods** → **Deploy**:
 | GPU | **RTX 4090** (24 GB). RTX A5000, RTX 3090 or L4 also work |
 | Pricing | **On-Demand** (not Spot — Spot can be cut off mid-run) |
 | Template | **RunPod PyTorch 2.x** (any recent one) |
-| Container Disk | **40 GB** (click *Edit Template*) |
+| Container Disk | **40 GB** for models up to 8B; **80 GB** for 12B–14B (the upload saves a second copy of the model) |
 | Volume Disk | **0 GB** (a volume keeps charging after you stop the pod) |
 
 Click **Deploy On-Demand**. When it shows *Running*, click **Connect** →
@@ -47,11 +47,14 @@ goes into that terminal.
 ```bash
 nvidia-smi --query-gpu=name,memory.total --format=csv
 cd /root
-pip install -q -U "ablate-llm[all]>=0.3.1"
+pip install -q -U "torch>=2.6" --index-url https://download.pytorch.org/whl/cu124
+pip uninstall -y -q torchvision torchaudio
+pip install -q -U "jinja2>=3.1.6" "ablate-llm[all]"
 python -c "import ablate, torch; print('ablate', ablate.__version__, '| cuda', torch.cuda.is_available())"
 ```
 
-You should see your GPU name and `cuda True`.
+You should see your GPU name and `cuda True`. Current `transformers` needs PyTorch 2.6 or newer, which the RunPod PyTorch 2.4
+image does not have; the first line upgrades it, and the old `torchvision` is removed because it no longer matches.
 
 ---
 
@@ -210,7 +213,7 @@ your own pod.
 
 | Setting | Value |
 |---|---|
-| GPU | RTX 4090 (24 GB) for 1B–3B models; A40 / RTX A6000 (48 GB) for 7B |
+| GPU | RTX 4090 (24 GB) for 1B–3B models; A40 / RTX A6000 (48 GB) for 7B–14B |
 | Template | Custom: container image `vllm/vllm-openai:latest` |
 | Container Disk | 30 GB |
 | Expose HTTP ports | `8000` |
