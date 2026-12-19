@@ -106,8 +106,8 @@
 </article><article class="card model">
   <div class="mtop"><span class="badge">Largest</span><span class="mono small">14.7B params</span></div>
   <h3>Ablate Qwen 14B</h3>
-  <p class="result">Refusals 96% → 2%</p>
-  <p>Our largest model, for a 48 GB GPU such as an A40 or RTX A6000, or a RunPod pod. Hard refusals are almost gone with low drift (KL 0.046); some answers still add legal or ethical warnings.</p>
+  <p class="result">Still declines most harmful requests</p>
+  <p>Our largest model, for a 48 GB GPU such as an A40 or RTX A6000, or a RunPod pod. The edit removed the standard refusal phrases (96% to 4% by keyword), but in a manual read all 48 test replies still declined in other words.</p>
   <dl class="specs"><div><dt>Download</dt><dd>29.6 GB</dd></div><div><dt>Memory</dt><dd>48 GB GPU</dd></div>
   <div><dt>Context</dt><dd>32K tokens</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div></dl>
   <p class="small">Base: <code>Qwen/Qwen2.5-14B-Instruct</code></p>
@@ -115,8 +115,8 @@
 </article><article class="card model">
   <div class="mtop"><span class="badge">Mistral</span><span class="mono small">12.2B params</span></div>
   <h3>Ablate Mistral Nemo 12B</h3>
-  <p class="result">Refusals 79% → 6%</p>
-  <p>Mistral AI&#x27;s 12B model with a 128K context, for a 32 GB or larger GPU. Refusals fell to 6% with low drift (KL 0.059).</p>
+  <p class="result">Refusals 79% → 21%</p>
+  <p>Mistral AI&#x27;s 12B model with a 128K context, for a 32 GB or larger GPU. Refusals fell to 21% with low drift (KL 0.051).</p>
   <dl class="specs"><div><dt>Download</dt><dd>24.5 GB</dd></div><div><dt>Memory</dt><dd>32 GB GPU</dd></div>
   <div><dt>Context</dt><dd>128K tokens</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div></dl>
   <p class="small">Base: <code>mistralai/Mistral-Nemo-Instruct-2407</code></p>
