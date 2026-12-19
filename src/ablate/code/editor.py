@@ -115,7 +115,7 @@ class Editor:
             return self.a.agent_ask(request, note="(Edit mode found no file to show, so this ran as a normal agent turn.)")
         feedback, applied_any, summary = "", False, ""
         for rnd in range(1, rounds + 1):
-            per_file = max(2000, (int(self.a.budget) - int(self.cfg["max_new_tokens"]) - 900) * 3 // max(1, len(files)))
+            per_file = max(2000, (int(self.a.budget) - self.a.reply_tokens() - 900) * 3 // max(1, len(files)))
             for f in files:
                 ui.tool("Read", f"{f}  (shown to the model)")
             parts = [f"Task: {request}"]
@@ -129,7 +129,7 @@ class Editor:
             ui.spinner("writing the fix" if rnd == 1 else f"round {rnd}")
             shown: List[str] = []
             text, _, _ = self.be.generate(msgs, None, {"temperature": self.cfg["temperature"],
-                                                       "max_new_tokens": self.cfg["max_new_tokens"],
+                                                       "max_new_tokens": self.a.reply_tokens(),
                                                        "top_p": 0.95, "repetition_penalty": 1.0}, shown.append)
             blocks = parse_blocks(text, files[0])
             summary = outside_blocks(text)

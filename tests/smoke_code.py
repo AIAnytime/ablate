@@ -149,6 +149,22 @@ msgs, used = ag.build(0)
 check("context fits the budget", used + 300 <= 2000)
 check("compaction keeps the goal", msgs[1]["content"] == "fix the add bug")
 check("latest result kept", any(f"result 11" in (m.get("content") or "") for m in msgs))
+
+
+class CutOff(FakeBackend):
+    small = False
+
+    def generate(self, messages, tools, opts, on_text):
+        self.limit = opts["max_new_tokens"]
+        return "", None, {"finish": "length"}   # all tokens spent on thinking
+
+
+be = CutOff()
+ag = A.Agent(root, C.load(root, {"strategy": "agent"}), UI("mono", color=False), be)
+check("a reply cut off while thinking is reported", "ran out of reply tokens" in ag.agent_ask("hello") and ag.failed)
+check("server models get room to think", be.limit == 8192)
+ag.cfg["max_new_tokens"] = 300
+check("an explicit reply limit is kept", ag.reply_tokens() == 300)
 # -- edit mode parsing -------------------------------------------------------------- #
 from ablate.code.editor import parse_blocks, outside_blocks  # noqa: E402
 reply = ("app/config.py\n<<<<<<< SEARCH\n    header = lines[0]\n=======\n    if not lines:\n        return settings\n"

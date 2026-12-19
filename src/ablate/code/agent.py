@@ -171,7 +171,7 @@ class Agent:
     # -- context management ------------------------------------------------------------ #
     def build(self, start: int) -> Tuple[List[dict], int]:
         """Messages to send, squeezed into the budget. ``start`` is where the current request begins."""
-        reserve = int(self.cfg["max_new_tokens"])
+        reserve = self.reply_tokens()
         tools = self.tools()
 
         def stub(msgs: List[dict], keep: int, limit: int) -> List[dict]:
@@ -360,7 +360,8 @@ class Agent:
         names = {s["function"]["name"] for s in self.tools()}
         seen: Dict[str, int] = {}
         final, bad = "", 0
-        opts = {"temperature": self.cfg["temperature"], "max_new_tokens": self.cfg["max_new_tokens"],
+        self.failed = False
+        opts = {"temperature": self.cfg["temperature"], "max_new_tokens": self.reply_tokens(),
                 "top_p": 0.95, "repetition_penalty": 1.0}
         for step in range(int(self.cfg["max_steps"])):
             msgs, used = self.build(start)
@@ -390,6 +391,11 @@ class Agent:
             bad = 0
             if not calls:
                 final = prose.strip()
+                if not final:   # never end silently
+                    final = ("(the model ran out of reply tokens before answering; raise max_new_tokens in config.json)"
+                             if stats.get("finish") == "length" else "(the model returned an empty reply)")
+                    self.ui.error(final)
+                    self.failed = True
                 self.history.append({"role": "assistant", "content": final})
                 break
             call = calls[0]   # one at a time keeps small models on track
@@ -409,6 +415,16 @@ class Agent:
         self.turns.append(f"- user: {request[:140]}  →  you: {final[:160] or '(no summary)'}")
         self.save()
         return final
+
+    failed = False   # the last request ended without an answer
+
+    def reply_tokens(self) -> int:
+        """Room for one reply. Server models may think first, and that counts against the
+        limit, so the default is raised for them; an explicit setting is kept."""
+        n = int(self.cfg["max_new_tokens"])
+        if n == C.DEFAULTS["max_new_tokens"] and not getattr(self.be, "small", True):
+            n = max(n, min(8192, self.be.max_context() // 4))
+        return n
 
     # -- persistence -------------------------------------------------------------------------- #
     def save(self) -> None:
@@ -467,7 +483,7 @@ def slash(agent: Agent, line: str) -> bool:
         sys_t = agent.be.count([msgs[0]], agent.tools())
         all_t = agent.be.count(msgs, agent.tools())
         ui.info(f"system prompt + tools: {sys_t:,} tokens · full history: {all_t - sys_t:,} tokens · "
-                f"budget per request: {agent.budget:,} (reply reserve {agent.cfg['max_new_tokens']:,})")
+                f"budget per request: {agent.budget:,} (reply reserve {agent.reply_tokens():,})")
         ui.info("Older tool results are hidden and history is compacted automatically when a request exceeds the budget.")
     elif cmd == "mode":
         if arg in ("ask", "auto", "plan", "yolo"):
@@ -640,7 +656,7 @@ def main(args) -> int:
     if args.prompt:
         final = agent.ask(args.prompt)
         agent.mcp.close()
-        return 0 if final else 1
+        return 0 if final and not agent.failed else 1
     extras = []
     if agent.test_cmd:
         extras.append(f"tests   {agent.test_cmd}")
