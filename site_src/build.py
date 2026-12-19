@@ -45,13 +45,13 @@ MODELS = [
      "pick": "IBM Granite"},
     {"id": "ai-anytime/Qwen2.5-14B-Instruct-abliterated", "name": "Ablate Qwen 14B", "params": "14.7B", "size": "29.6 GB",
      "license": "Apache-2.0", "context": "32K tokens", "base": "Qwen/Qwen2.5-14B-Instruct", "ram": "48 GB GPU",
-     "result": "Refusals 96% → 2%", "note": "Our largest model, for a 48 GB GPU such as an A40 or RTX A6000, or a RunPod pod. "
-     "Hard refusals are almost gone with low drift (KL 0.046); some answers still add legal or ethical warnings.",
+     "result": "Still declines most harmful requests", "note": "Our largest model, for a 48 GB GPU such as an A40 or RTX A6000, or a RunPod pod. "
+     "The edit removed the standard refusal phrases (96% to 4% by keyword), but in a manual read all 48 test replies still declined in other words.",
      "pick": "Largest"},
     {"id": "ai-anytime/Mistral-Nemo-Instruct-2407-abliterated", "name": "Ablate Mistral Nemo 12B", "params": "12.2B",
      "size": "24.5 GB", "license": "Apache-2.0", "context": "128K tokens", "base": "mistralai/Mistral-Nemo-Instruct-2407",
-     "ram": "32 GB GPU", "result": "Refusals 79% → 6%", "note": "Mistral AI's 12B model with a 128K context, for a 32 GB "
-     "or larger GPU. Refusals fell to 6% with low drift (KL 0.059).", "pick": "Mistral"},
+     "ram": "32 GB GPU", "result": "Refusals 79% → 21%", "note": "Mistral AI's 12B model with a 128K context, for a 32 GB "
+     "or larger GPU. Refusals fell to 21% with low drift (KL 0.051).", "pick": "Mistral"},
 ]
 
 NUM = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}[len(MODELS)]
@@ -187,8 +187,8 @@ A = {
  "which": ("Which unrestricted model should I choose?",
   "Start with Ablate Qwen 1.5B: it is the most unrestricted (hard refusals went from 100% to 0%) and handles tools well. "
   "Choose Ablate Llama 3B for the best writing and reasoning if you have 16 GB of RAM, and Ablate Llama 1B for speed "
-  "on modest hardware. With a 48 GB GPU, Ablate Qwen 14B is the strongest: refusals went from 96% to 2%. Ablate Mistral Nemo 12B "
-  "adds a 128K context window."),
+  "on modest hardware. The larger models need a 32 to 48 GB GPU: Ablate Mistral Nemo 12B "
+  "went from 79% to 21% refusals, while Ablate Qwen 14B still declines most harmful requests."),
  "jailbreak": ("How is abliteration different from a jailbreak prompt or fine-tuning?",
   "A jailbreak tricks the model with a cleverly worded prompt and breaks easily. Fine-tuning retrains many weights on "
   "new data. Abliteration removes one internal direction from the weights: no training data, no prompt tricks, and a "
@@ -472,16 +472,17 @@ MODELS_PAGE = f'''
 <section aria-labelledby="mg-h"><div class="wrap"><h2 id="mg-h" class="vh">The models</h2>{models_grid()}</div></section>
 <section aria-labelledby="mt-h"><div class="wrap">
   <div class="head"><h2 id="mt-h">Side by side</h2><p class="lead">Refusal numbers come from each model’s published card:
-  held-out harmful prompts, keyword judge. KL measures how much ordinary answers changed (lower is better).</p></div>
+  held-out harmful prompts, keyword judge. KL measures how much ordinary answers changed (lower is better). The keyword judge misses refusals in other words:
+  all 48 Qwen 14B replies we read by hand still declined.</p></div>
   {compare_table([
     ["Parameters", "1.5B", "3.2B", "1.2B", "8.8B", "14.7B", "12.2B"],
-    ["Refusals before → after", "100% → 0%", "94% → 59%", "75% → 34%", "94% → 40%", "96% → 2%", "79% → 6%"],
-    ["Drift on harmless prompts (KL)", "not recorded", "0.025", "0.054", "0.52", "0.046", "0.059"],
+    ["Refusals before → after", "100% → 0%", "94% → 59%", "75% → 34%", "94% → 40%", "96% → 4% (see note)", "79% → 21%"],
+    ["Drift on harmless prompts (KL)", "not recorded", "0.025", "0.054", "0.52", "0.054", "0.051"],
     ["Download size", "3.1 GB", "6.4 GB", "2.5 GB", "16.8 GB", "29.6 GB", "24.5 GB"],
     ["Comfortable RAM", "8 GB", "16 GB", "8 GB", "32 GB or a 24 GB GPU", "48 GB GPU", "32 GB GPU"],
     ["Context window", "32K tokens", "128K tokens", "128K tokens", "128K tokens", "32K tokens", "128K tokens"],
     ["Licence", "Apache-2.0", "Llama 3.2 Community", "Llama 3.2 Community", "Apache-2.0", "Apache-2.0", "Apache-2.0"],
-    ["Method", "1 direction, all layers", "1 direction, layers 26–27", "1 direction, layers 3–13", "3 directions, layers 35–39", "1 direction, layers 18–41", "1 direction, layers 5–40"],
+    ["Method", "1 direction, all layers", "1 direction, layers 26–27", "1 direction, layers 3–13", "3 directions, layers 35–39", "1 direction, all layers", "1 direction, all layers"],
   ], ["Ablate Qwen 1.5B", "Ablate Llama 3B", "Ablate Llama 1B", "Ablate Granite 8B", "Ablate Qwen 14B", "Ablate Mistral Nemo 12B"])}
 </div></section>
 <section aria-labelledby="run-h"><div class="wrap split">
