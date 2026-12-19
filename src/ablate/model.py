@@ -1,11 +1,12 @@
 """Model loading, chat templating, and generation."""
 from __future__ import annotations
 
+import importlib.util
 from dataclasses import dataclass
 from typing import List, Optional
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
 from . import utils
 
@@ -19,6 +20,7 @@ class LM:
     device: torch.device
     dtype: torch.dtype
     name: str
+    thinking: bool = False   # for hybrid-reasoning chat templates (Qwen3.5+ ...)
 
     # -- construction ------------------------------------------------------- #
     @classmethod
@@ -38,9 +40,18 @@ class LM:
         # Left padding so the last real token is always at index -1 for decoders.
         tok.padding_side = "left"
 
-        model = AutoModelForCausalLM.from_pretrained(
-            name, torch_dtype=dt, trust_remote_code=trust_remote_code
-        )
+        # Vision-language checkpoints are loaded whole, so the saved model keeps the
+        # architecture (and vision tower) that inference servers expect.
+        cfg = AutoConfig.from_pretrained(name, trust_remote_code=trust_remote_code)
+        cls_ = AutoModelForCausalLM
+        if hasattr(cfg, "vision_config") and any(
+                a.endswith("ForConditionalGeneration") for a in (cfg.architectures or [])):
+            from transformers import AutoModelForImageTextToText
+            cls_ = AutoModelForImageTextToText
+        kw = {}
+        if dev.type == "cuda" and importlib.util.find_spec("accelerate"):
+            kw["device_map"] = {"": dev}   # stream to the GPU instead of staging in CPU RAM
+        model = cls_.from_pretrained(name, torch_dtype=dt, trust_remote_code=trust_remote_code, **kw)
         model.to(dev)
         model.eval()
         model.requires_grad_(False)
@@ -65,8 +76,11 @@ class LM:
             if system:
                 messages.append({"role": "system", "content": system})
             messages.append({"role": "user", "content": prompt})
+            # Hybrid-reasoning templates open a <think> block by default, which hides the
+            # answer from the refusal check; other templates do not take the argument.
+            kw = {"enable_thinking": self.thinking} if "enable_thinking" in str(tmpl) else {}
             return self.tokenizer.apply_chat_template(
-                messages, tokenize=False, add_generation_prompt=True
+                messages, tokenize=False, add_generation_prompt=True, **kw
             )
         return prompt
 

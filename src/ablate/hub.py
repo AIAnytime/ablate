@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import tempfile
 from typing import Optional
 
@@ -171,6 +172,14 @@ def _copy_license_files(api, base_model: str, dest: str) -> list:
     return copied
 
 
+def _copy_processor_files(api, base_model: str, dest: str) -> None:
+    """Vision-language checkpoints need their image/video preprocessor configs to be served."""
+    from huggingface_hub import hf_hub_download
+    for f in api.list_repo_files(base_model):
+        if f in ("preprocessor_config.json", "video_preprocessor_config.json", "processor_config.json"):
+            shutil.copy(hf_hub_download(base_model, f, token=api.token), os.path.join(dest, f))
+
+
 def push_to_hub(
     model,
     tokenizer,
@@ -213,6 +222,8 @@ def push_to_hub(
         tokenizer.save_pretrained(d)
         if base_model != "unknown":
             _copy_license_files(api, base_model, d)
+            if hasattr(model.config, "vision_config") and not os.path.isdir(base_model):
+                _copy_processor_files(api, base_model, d)
         with open(os.path.join(d, "README.md"), "w", encoding="utf-8") as f:
             f.write(card)
         with open(os.path.join(d, "ablate_meta.json"), "w") as f:

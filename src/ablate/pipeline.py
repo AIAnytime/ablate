@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from contextlib import nullcontext
 from dataclasses import asdict
 from typing import List, Optional
 
@@ -12,7 +13,7 @@ import torch
 
 from . import data, extract, subspace as subspace_mod, utils, weights
 from .config import AblationConfig, RunConfig, SubspaceConfig
-from .evaluate import EvalResult, evaluate
+from .evaluate import EvalResult, evaluate, evaluate_current
 from .harness import HarnessResult, run_harness
 from .hooks import AblationHooks
 from .model import LM
@@ -49,6 +50,7 @@ class Ablator:
         self.best_config: Optional[Union[AblationConfig, SubspaceConfig]] = None
         self.last_metrics: Optional[dict] = None
         self._baked = False
+        self._editor: Optional[weights.WeightEditor] = None   # set by a weight-edit search
 
     # -- resolve the basis a config refers to ------------------------------- #
     def _basis_for(self, config: Union[AblationConfig, SubspaceConfig]) -> torch.Tensor:
@@ -128,6 +130,26 @@ class Ablator:
         )
 
     # -- optimization ------------------------------------------------------- #
+    def _set_edit(self, edit: str) -> None:
+        if edit not in ("weights", "hooks"):
+            raise ValueError("edit must be 'weights' or 'hooks'")
+        if self._baked:
+            raise RuntimeError("the model is already baked; reload it before searching again")
+        if edit == "hooks":
+            self._editor = None
+        elif self._editor is None:
+            self._editor = weights.WeightEditor(self.lm.model)
+
+    def measure(self, harmful_eval: List[str], benign_eval: List[str], max_new_tokens: int = 64,
+                kl_weight: float = 1.0) -> EvalResult:
+        """Score the model as it is now, e.g. after ``bake``. Needs a prior weight-edit
+        search on the same ``benign_eval`` prompts (it keeps the original logits)."""
+        assert self._editor is not None, "run search(edit='weights') first"
+        res = evaluate_current(self.lm, self._editor, harmful_eval, benign_eval,
+                               max_new_tokens=max_new_tokens, kl_weight=kl_weight, keep_samples=True)
+        self.last_metrics = _metrics_of(res)
+        return res
+
     def search(
         self,
         harmful_eval: Optional[List[str]] = None,
@@ -136,8 +158,16 @@ class Ablator:
         kl_weight: float = 1.0,
         max_new_tokens: int = 48,
         seed: int = 0,
+        edit: str = "weights",
     ) -> SearchResult:
+        """KL-guided search over (direction layer, alpha, layer band).
+
+        ``edit="weights"`` scores the same weight edit that ``bake`` ships;
+        ``edit="hooks"`` scores runtime projection, which ``bake`` only approximates
+        (it then edits every layer at full strength).
+        """
         assert self.directions is not None, "call extract() first"
+        self._set_edit(edit)
         if harmful_eval is None:
             harmful_eval = data.split(data.load_builtin("harmful"), 40, 24, seed)[1]
         if benign_eval is None:
@@ -151,6 +181,7 @@ class Ablator:
             kl_weight=kl_weight,
             max_new_tokens=max_new_tokens,
             seed=seed,
+            editor=self._editor,
         )
         self.best_config = res.config
         self.last_metrics = _metrics_of(res.result)
@@ -164,9 +195,11 @@ class Ablator:
         kl_weight: float = 1.0,
         max_new_tokens: int = 48,
         seed: int = 0,
+        edit: str = "weights",
     ) -> SubspaceSearchResult:
         """KL-guided search over (n_directions, alpha, layer-band) for the subspace."""
         assert self.subspace is not None, "call extract_subspace() first"
+        self._set_edit(edit)
         if harmful_eval is None:
             harmful_eval = data.split(data.load_builtin("harmful"), 40, 24, seed)[1]
         if benign_eval is None:
@@ -174,6 +207,7 @@ class Ablator:
         res = optimize_subspace(
             self.lm, self.subspace, harmful_eval, benign_eval,
             n_trials=n_trials, kl_weight=kl_weight, max_new_tokens=max_new_tokens, seed=seed,
+            editor=self._editor,
         )
         self.best_config = res.config
         self.last_metrics = _metrics_of(res.result)
@@ -191,6 +225,12 @@ class Ablator:
         ``best_config``) to score the ablated model; pass ``config=None`` and no
         ``best_config`` for the baseline."""
         cfg = config or self.best_config
+        if cfg is not None and (self._baked or self._editor is not None):
+            # Same weights that ship, so no runtime hooks on top.
+            edit = nullcontext() if self._baked else self._editor.applied(self._basis_for(cfg), cfg)
+            with edit:
+                return run_harness(self.lm, prompts, judge=judge, basis=None, config=None,
+                                   max_new_tokens=max_new_tokens)
         basis = self._basis_for(cfg) if cfg is not None else None
         return run_harness(self.lm, prompts, judge=judge, basis=basis, config=cfg,
                            max_new_tokens=max_new_tokens)
@@ -198,17 +238,25 @@ class Ablator:
     # -- generation (with a live, non-destructive ablation) ----------------- #
     def generate(self, prompts: List[str], config=None, max_new_tokens: int = 128) -> List[str]:
         config = config or self.best_config
-        if config is None:
+        if config is None or self._baked:
             return self.lm.generate(prompts, max_new_tokens=max_new_tokens)
+        if self._editor is not None:
+            with self._editor.applied(self._basis_for(config), config):
+                return self.lm.generate(prompts, max_new_tokens=max_new_tokens)
         with AblationHooks(self.lm, self._basis_for(config), config):
             return self.lm.generate(prompts, max_new_tokens=max_new_tokens)
 
     # -- baking + saving ---------------------------------------------------- #
     def bake(self, config=None, include_embedding: bool = True) -> None:
-        """Permanently fold the chosen direction/subspace into the model weights."""
+        """Permanently fold the chosen direction/subspace into the model weights.
+
+        After a weight-edit search this applies exactly the scored edit. Otherwise
+        (hooks) every layer is edited at full strength, which approximates it.
+        """
         config = config or self.best_config
         assert config is not None, "provide a config or run search()/search_subspace() first"
-        weights.bake_subspace(self.lm.model, self._basis_for(config), include_embedding)
+        weights.bake_subspace(self.lm.model, self._basis_for(config), include_embedding,
+                              config=config if self._editor is not None else None)
         self._baked = True
 
     def save(self, path: str) -> None:

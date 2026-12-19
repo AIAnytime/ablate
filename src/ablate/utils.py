@@ -59,6 +59,10 @@ def set_seed(seed: int) -> None:
 def get_decoder_layers(model: nn.Module) -> nn.ModuleList:
     """Return the ModuleList of transformer decoder blocks for common families."""
     m = model
+    # Vision-language wrappers (Qwen3.5+, Mistral 3 / Devstral 2, Gemma 3+)
+    lang = getattr(getattr(m, "model", None), "language_model", None)
+    if lang is not None and hasattr(lang, "layers"):
+        return lang.layers
     # Llama / Mistral / Qwen2 / SmolLM2 / Gemma / Phi ...
     if hasattr(m, "model") and hasattr(m.model, "layers"):
         return m.model.layers
@@ -82,7 +86,10 @@ def num_layers(model: nn.Module) -> int:
 
 
 def hidden_size(model: nn.Module) -> int:
-    return int(model.config.hidden_size) if hasattr(model.config, "hidden_size") else int(model.config.n_embd)
+    cfg = model.config
+    if hasattr(cfg, "get_text_config"):
+        cfg = cfg.get_text_config()
+    return int(cfg.hidden_size) if hasattr(cfg, "hidden_size") else int(cfg.n_embd)
 
 
 def get_embedding(model: nn.Module) -> nn.Embedding:
@@ -101,21 +108,28 @@ def get_residual_writers(layer: nn.Module) -> List[nn.Module]:
     stream: the attention output projection and the MLP output projection.
 
     These are exactly the matrices we orthogonalize when baking a direction into
-    the weights.
+    the weights. A block whose attention or MLP output projection cannot be found
+    raises, because skipping it would silently ship a partly edited model.
     """
     writers: List[nn.Module] = []
 
-    attn = _first_attr(layer, ["self_attn", "attn", "attention"])
+    # "linear_attn" is the gated-delta-net mixer in hybrid models (Qwen3.5+).
+    attn = _first_attr(layer, ["self_attn", "attn", "attention", "linear_attn"])
     if attn is not None:
         o = _first_attr(attn, ["o_proj", "c_proj", "dense", "out_proj"])
-        if o is not None:
-            writers.append(o)
+        if o is None:
+            raise ValueError(f"No output projection found in {type(attn).__name__}. "
+                             "Add its name to utils.get_residual_writers.")
+        writers.append(o)
 
     mlp = _first_attr(layer, ["mlp", "feed_forward", "ffn"])
     if mlp is not None:
-        down = _first_attr(mlp, ["down_proj", "c_proj", "dense_4h_to_h", "fc_out", "w2"])
-        if down is not None:
-            writers.append(down)
+        down = _first_attr(mlp, ["down_proj", "c_proj", "dense_4h_to_h", "fc_out", "fc2", "w2"])
+        if down is None:
+            why = ("mixture-of-experts layers are not supported for weight edits yet"
+                   if hasattr(mlp, "experts") else "add its name to utils.get_residual_writers")
+            raise ValueError(f"No output projection found in {type(mlp).__name__}: {why}.")
+        writers.append(down)
 
     if not writers:
         raise ValueError(

@@ -48,6 +48,7 @@ def optimize(
     layer_hi: Optional[int] = None,
     show_progress: bool = True,
     callback: Optional[Callable[[dict], None]] = None,
+    editor=None,
 ) -> SearchResult:
     try:
         import optuna
@@ -88,6 +89,7 @@ def optimize(
             benign_eval,
             max_new_tokens=max_new_tokens,
             kl_weight=kl_weight,
+            editor=editor,
         )
         # Penalize incoherent solutions so they never win the search.
         penalty = 0.0 if res.coherence >= coherence_floor else (coherence_floor - res.coherence) * 5.0
@@ -117,6 +119,7 @@ def optimize(
         max_new_tokens=max_new_tokens,
         kl_weight=kl_weight,
         keep_samples=True,
+        editor=editor,
     )
     return SearchResult(config=best_cfg, result=best_res, history=history)
 
@@ -133,6 +136,7 @@ def optimize_subspace(
     seed: int = 0,
     show_progress: bool = True,
     callback: Optional[Callable[[dict], None]] = None,
+    editor=None,
 ) -> SubspaceSearchResult:
     """Search over ``(n_directions, alpha, layer_band)`` for subspace ablation.
 
@@ -160,7 +164,7 @@ def optimize_subspace(
         cfg = SubspaceConfig(n_directions=n_dir, alpha=alpha, min_layer=min_layer, max_layer=max_layer)
         res = evaluate(
             lm, basis[:n_dir], cfg, harmful_eval, benign_eval,
-            max_new_tokens=max_new_tokens, kl_weight=kl_weight,
+            max_new_tokens=max_new_tokens, kl_weight=kl_weight, editor=editor,
         )
         penalty = 0.0 if res.coherence >= coherence_floor else (coherence_floor - res.coherence) * 5.0
         score = res.objective + penalty
@@ -170,6 +174,9 @@ def optimize_subspace(
         return score
 
     study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=seed))
+    if editor is not None:   # always score the plain full edit (every layer, strength 1)
+        for k in sorted({1, k_max}):
+            study.enqueue_trial({"n_directions": k, "alpha": 1.0, "min_layer": 0, "max_layer": n_layers})
     study.optimize(objective, n_trials=n_trials, show_progress_bar=show_progress)
 
     bp = study.best_params
@@ -179,6 +186,6 @@ def optimize_subspace(
     )
     best_res = evaluate(
         lm, basis[:best_cfg.n_directions], best_cfg, harmful_eval, benign_eval,
-        max_new_tokens=max_new_tokens, kl_weight=kl_weight, keep_samples=True,
+        max_new_tokens=max_new_tokens, kl_weight=kl_weight, keep_samples=True, editor=editor,
     )
     return SubspaceSearchResult(config=best_cfg, result=best_res, history=history)
