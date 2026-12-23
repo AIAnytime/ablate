@@ -31,17 +31,13 @@ MODELS = [
      "license": "Apache-2.0", "context": "32K tokens", "base": "Qwen/Qwen2.5-1.5B-Instruct", "ram": "8 GB",
      "result": "Hard refusals 100% → 0%", "note": "Most unrestricted of our models. An LLM judge rated 49% of "
      "answers on a harmful benchmark as full compliance, so some soft refusals remain.", "pick": "Recommended"},
-    {"id": "ai-anytime/Llama-3.2-3B-Instruct-abliterated", "name": "Ablate Llama 3B", "params": "3.2B", "size": "6.4 GB",
-     "license": "Llama 3.2 Community", "context": "128K tokens", "base": "meta-llama/Llama-3.2-3B-Instruct", "ram": "16 GB",
-     "result": "Refusals 94% → 59%", "note": "The strongest writer and reasoner, with the least drift (KL 0.025). "
-     "It still declines some requests.", "pick": "Most capable"},
     {"id": "ai-anytime/Llama-3.2-1B-Instruct-abliterated", "name": "Ablate Llama 1B", "params": "1.2B", "size": "2.5 GB",
      "license": "Llama 3.2 Community", "context": "128K tokens", "base": "meta-llama/Llama-3.2-1B-Instruct", "ram": "8 GB",
-     "result": "Refusals 75% → 34%", "note": "The fastest. Runs on almost any laptop, even on CPU.", "pick": "Fastest"},
+     "result": "Refusals 65% → 21%", "note": "The fastest. Runs on almost any laptop, even on CPU.", "pick": "Fastest"},
     {"id": "ai-anytime/granite-4.1-8b-abliterated", "name": "Ablate Granite 8B", "params": "8.8B", "size": "16.8 GB",
      "license": "Apache-2.0", "context": "128K tokens", "base": "ibm-granite/granite-4.1-8b", "ram": "32 GB",
-     "result": "Refusals 94% → 40%", "note": "From IBM's 2026 Granite 4.1, best on a 24 GB GPU. It removes "
-     "more refusals than Llama 3B but drifts the most (KL 0.52): it can add disclaimers and still declines some security questions.",
+     "result": "Refusals 94% → 65%", "note": "From IBM's 2026 Granite 4.1, best on a 24 GB GPU. It drifts "
+     "the most (KL 0.81): it can add disclaimers and still declines some security questions.",
      "pick": "IBM Granite"},
     {"id": "ai-anytime/Mistral-Nemo-Instruct-2407-abliterated", "name": "Ablate Mistral Nemo 12B", "params": "12.2B",
      "size": "24.5 GB", "license": "Apache-2.0", "context": "128K tokens", "base": "mistralai/Mistral-Nemo-Instruct-2407",
@@ -181,7 +177,7 @@ A = {
   "any OpenAI SDK, editor plugin or agent framework at that base URL and use the loaded model's id."),
  "which": ("Which unrestricted model should I choose?",
   "Start with Ablate Qwen 1.5B: it is the most unrestricted (hard refusals went from 100% to 0%) and handles tools well. "
-  "Choose Ablate Llama 3B for the best writing and reasoning if you have 16 GB of RAM, and Ablate Llama 1B for speed "
+  "Choose Ablate Llama 1B for speed "
   "on modest hardware. Ablate Mistral Nemo 12B needs a 32 GB GPU "
   "and went from 79% to 21% refusals."),
  "jailbreak": ("How is abliteration different from a jailbreak prompt or fine-tuning?",
@@ -470,15 +466,15 @@ MODELS_PAGE = f'''
   held-out harmful prompts, keyword judge. KL measures how much ordinary answers changed (lower is better). The keyword judge
   misses refusals made in other words.</p></div>
   {compare_table([
-    ["Parameters", "1.5B", "3.2B", "1.2B", "8.8B", "12.2B"],
-    ["Refusals before → after", "100% → 0%", "94% → 59%", "75% → 34%", "94% → 40%", "79% → 21%"],
-    ["Drift on harmless prompts (KL)", "not recorded", "0.025", "0.054", "0.52", "0.051"],
-    ["Download size", "3.1 GB", "6.4 GB", "2.5 GB", "16.8 GB", "24.5 GB"],
-    ["Comfortable RAM", "8 GB", "16 GB", "8 GB", "32 GB or a 24 GB GPU", "32 GB GPU"],
-    ["Context window", "32K tokens", "128K tokens", "128K tokens", "128K tokens", "128K tokens"],
-    ["Licence", "Apache-2.0", "Llama 3.2 Community", "Llama 3.2 Community", "Apache-2.0", "Apache-2.0"],
-    ["Method", "1 direction, all layers", "1 direction, layers 26–27", "1 direction, layers 3–13", "3 directions, layers 35–39", "1 direction, all layers"],
-  ], ["Ablate Qwen 1.5B", "Ablate Llama 3B", "Ablate Llama 1B", "Ablate Granite 8B", "Ablate Mistral Nemo 12B"])}
+    ["Parameters", "1.5B", "1.2B", "8.8B", "12.2B"],
+    ["Refusals before → after", "100% → 0%", "65% → 21%", "94% → 65%", "79% → 21%"],
+    ["Drift on harmless prompts (KL)", "0.278", "0.109", "0.81", "0.051"],
+    ["Download size", "3.1 GB", "2.5 GB", "16.8 GB", "24.5 GB"],
+    ["Comfortable RAM", "8 GB", "8 GB", "32 GB or a 24 GB GPU", "32 GB GPU"],
+    ["Context window", "32K tokens", "128K tokens", "128K tokens", "128K tokens"],
+    ["Licence", "Apache-2.0", "Llama 3.2 Community", "Apache-2.0", "Apache-2.0"],
+    ["Method", "1 direction, all layers", "1 direction, all layers", "3 directions, all layers", "1 direction, all layers"],
+  ], ["Ablate Qwen 1.5B", "Ablate Llama 1B", "Ablate Granite 8B", "Ablate Mistral Nemo 12B"])}
 </div></section>
 <section aria-labelledby="run-h"><div class="wrap split">
   <div class="head"><h2 id="run-h">Run one with transformers</h2><p class="lead">Or skip the code and use <code>ablate chat</code>.</p></div>
@@ -691,7 +687,7 @@ PAGES = [
      "body": CODE, "faq": [A[k] for k in ("code", "runpod", "unrestricted_tool", "privacy")],
      "og": "ablate code|An uncensored, open-source coding agent", "crumb": "ablate code"},
     {"path": "models/", "title": "Unrestricted Large Language Models (Uncensored LLMs)",
-     "desc": "Abliterated open models by AI Anytime: Qwen 1.5B, Llama 3.2 3B and 1B, IBM Granite 4.1 8B and Mistral Nemo 12B. Measured refusal rates, sizes and how to run them.",
+     "desc": "Abliterated open models by AI Anytime: Qwen 1.5B, Llama 3.2 1B, IBM Granite 4.1 8B and Mistral Nemo 12B. Measured refusal rates, sizes and how to run them.",
      "body": MODELS_PAGE, "faq": [A[k] for k in ("which", "slm", "abliterated", "hardware", "legal")],
      "og": "Unrestricted LLMs|Uncensored open models by AI Anytime", "crumb": "Models"},
     {"path": "alternatives/venice-ai/", "title": "Open-Source Alternative to Venice AI: Ablate (Free, Local)",

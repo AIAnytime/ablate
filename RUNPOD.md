@@ -219,13 +219,13 @@ your own pod.
 | Expose HTTP ports | `8000` |
 | Container start command | see below |
 
-Container start command for Llama 3.2 3B (pick any long random string as the key):
+Container start command for Ablate Qwen 1.5B (pick any long random string as the key):
 
 ```
---model ai-anytime/Llama-3.2-3B-Instruct-abliterated --host 0.0.0.0 --port 8000 --api-key CHANGE-ME-LONG-SECRET --max-model-len 16384 --enable-auto-tool-choice --tool-call-parser llama3_json
+--model ai-anytime/qwen-1.5b-abliterated --host 0.0.0.0 --port 8000 --api-key CHANGE-ME-LONG-SECRET --max-model-len 16384 --enable-auto-tool-choice --tool-call-parser hermes
 ```
 
-For the Qwen model use `--model ai-anytime/qwen-1.5b-abliterated --tool-call-parser hermes`.
+For a Llama model use `--tool-call-parser llama3_json`.
 Wait until the pod's logs show `Application startup complete`.
 
 **2. Connect it in Ablate Chat:** Models → Self-hosted → RunPod → paste your RunPod

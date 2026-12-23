@@ -80,17 +80,16 @@ HuggingFace, then everything runs offline on your CPU or GPU. Chats, memories, s
 | Model | Params | Refusals before → after | Download | RAM | Licence |
 |---|---|---|---|---|---|
 | [`ai-anytime/qwen-1.5b-abliterated`](https://huggingface.co/ai-anytime/qwen-1.5b-abliterated) (recommended) | 1.5B | 100% → 0% | 3.1 GB | 8 GB | Apache-2.0 |
-| [`ai-anytime/Llama-3.2-3B-Instruct-abliterated`](https://huggingface.co/ai-anytime/Llama-3.2-3B-Instruct-abliterated) | 3.2B | 94% → 59% | 6.4 GB | 16 GB | Llama 3.2 Community |
-| [`ai-anytime/Llama-3.2-1B-Instruct-abliterated`](https://huggingface.co/ai-anytime/Llama-3.2-1B-Instruct-abliterated) | 1.2B | 75% → 34% | 2.5 GB | 8 GB | Llama 3.2 Community |
-| [`ai-anytime/granite-4.1-8b-abliterated`](https://huggingface.co/ai-anytime/granite-4.1-8b-abliterated) (IBM Granite 4.1, 2026) | 8.8B | 94% → 40% | 16.8 GB | 32 GB or a 24 GB GPU | Apache-2.0 |
+| [`ai-anytime/Llama-3.2-1B-Instruct-abliterated`](https://huggingface.co/ai-anytime/Llama-3.2-1B-Instruct-abliterated) | 1.2B | 65% → 21% | 2.5 GB | 8 GB | Llama 3.2 Community |
+| [`ai-anytime/granite-4.1-8b-abliterated`](https://huggingface.co/ai-anytime/granite-4.1-8b-abliterated) (IBM Granite 4.1, 2026) | 8.8B | 94% → 65% | 16.8 GB | 32 GB or a 24 GB GPU | Apache-2.0 |
 | [`ai-anytime/Mistral-Nemo-Instruct-2407-abliterated`](https://huggingface.co/ai-anytime/Mistral-Nemo-Instruct-2407-abliterated) | 12.2B | 79% → 21% | 24.5 GB | 32 GB GPU | Apache-2.0 |
 
-Refusal rates are on held-out harmful prompts with a keyword judge, from each model's card. Granite 8B drifts the most (KL 0.52): it can add
+Refusal rates are on held-out harmful prompts with a keyword judge, from each model's card. Granite 8B drifts the most (KL 0.81): it can add
 disclaimers and still declines some security questions. Mistral Nemo 12B drops to 21% refusals with low drift (KL 0.051)
 and has a 128K context. Each was abliterated on a single RunPod GPU with [RUNPOD.md](RUNPOD.md).
 
-The keyword judge only recognises standard refusal phrases, so it misses refusals made in other words. The Mistral Nemo figures
-were corrected on 19 December 2026 and are measured on the published weights.
+The keyword judge only recognises standard refusal phrases, so it misses refusals made in other words. Reading Qwen 1.5B's replies by hand, about half still
+declined or redirected. All figures are measured on the published weights (corrected December 2026).
 
 - **Chat history**: saved locally, with ChatGPT-style search (⌘K) across titles and messages, pin, rename, delete and Markdown export.
 - **Context window you set**, with a usage meter; the oldest turns are dropped first. Follow-ups see the whole conversation.
