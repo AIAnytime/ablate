@@ -14,12 +14,14 @@
   <a href="https://pypi.org/project/ablate-llm/"><img alt="PyPI" src="https://img.shields.io/pypi/v/ablate-llm.svg?color=7c5cff"></a>
   <a href="https://pypi.org/project/ablate-llm/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/ablate-llm.svg"></a>
   <a href="https://github.com/AIAnytime/ablate/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
+  <a href="https://doi.org/10.20944/preprints202612.2831.v1"><img alt="Paper DOI" src="https://img.shields.io/badge/paper-10.20944%2Fpreprints202612.2831.v1-7c5cff.svg"></a>
 </p>
 
 <p align="center">
   <a href="https://aianytime.github.io/ablate/">🌐 Website</a> &nbsp;•&nbsp;
   <a href="https://pypi.org/project/ablate-llm/">📦 PyPI</a> &nbsp;•&nbsp;
   <a href="https://huggingface.co/collections/ai-anytime/abliterated-models">🤗 Models</a> &nbsp;•&nbsp;
+  <a href="https://aianytime.github.io/ablate/paper/">📄 Paper</a> &nbsp;•&nbsp;
   <a href="https://youtu.be/_pLKCRgzu6A">▶️ Video walkthrough</a> &nbsp;•&nbsp;
   <a href="https://dubai.aitinkerers.org/talks/rsvp_rDbfcoxeQ5Y">🎤 Dubai AI Tinkerers talk</a> &nbsp;•&nbsp;
   <a href="#citation">📚 Cite</a>
@@ -57,6 +59,11 @@ iterate on locally on a laptop, or on a free Colab T4.
 > `src/ablate/_data/` are short triggers used only to *locate* the refusal
 > direction, not requests to fulfill. Use it on models and in contexts you're
 > authorized to.
+
+> **📄 Research paper.** *Ablate: An Open-Source Abliteration Toolkit for Uncensored LLMs*,
+> Preprints.org, December 2026. DOI
+> [10.20944/preprints202612.2831.v1](https://doi.org/10.20944/preprints202612.2831.v1).
+> See [the paper](#-paper) below, or [cite it](#citation).
 
 > **🎤 Presented at Dubai AI Tinkerers (October 2026).** Ablate was demoed live
 > using the browser UI shown below:
@@ -473,9 +480,39 @@ python tests/e2e_subspace_harness.py                    # subspace ablation + ju
 - [ ] attention-head–level directions
 - [ ] `pip`-installable release on PyPI
 
+## 📄 Paper
+
+<p align="center">
+  <a href="https://doi.org/10.20944/preprints202612.2831.v1">
+    <img src="https://raw.githubusercontent.com/AIAnytime/ablate/main/media/og-paper.png" alt="Ablate research paper on Preprints.org" width="800">
+  </a>
+</p>
+
+**Ablate: An Open-Source Abliteration Toolkit for Uncensored LLMs.** Sonu Kumar, AI Anytime.
+*Preprints*, December 2026. DOI [10.20944/preprints202612.2831.v1](https://doi.org/10.20944/preprints202612.2831.v1).
+
+The paper describes the method, the architecture, the seven models built with Ablate, and three
+findings from measuring them: score the weights you ship, the search learns to fool a keyword
+judge, and refusal is not removed evenly across kinds of request.
+[Read it on Preprints.org](https://www.preprints.org/manuscript/202612.2831/v1) ·
+[Paper page](https://aianytime.github.io/ablate/paper/).
+
 ## Citation
 
-If you use `ablate` in your research or projects, please cite it:
+If you use `ablate` or its models in your research or projects, please cite the paper:
+
+```bibtex
+@article{kumar2026ablate,
+  title   = {Ablate: An Open-Source Abliteration Toolkit for Uncensored {LLMs}},
+  author  = {Kumar, Sonu},
+  journal = {Preprints},
+  year    = {2026},
+  doi     = {10.20944/preprints202612.2831.v1},
+  url     = {https://doi.org/10.20944/preprints202612.2831.v1}
+}
+```
+
+To cite the software itself:
 
 ```bibtex
 @software{ablate2026,

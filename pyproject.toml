@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ablate-llm"
-version = "0.6.0"
+version = "0.6.1"
 description = "Open-source, local chat with unrestricted large language models (ablate chat), plus a directional ablation (abliteration) toolkit to remove refusal from open LLMs."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -42,6 +42,8 @@ dependencies = [
 Homepage = "https://github.com/AIAnytime/ablate"
 Repository = "https://github.com/AIAnytime/ablate"
 Issues = "https://github.com/AIAnytime/ablate/issues"
+Documentation = "https://aianytime.github.io/ablate/"
+Paper = "https://doi.org/10.20944/preprints202612.2831.v1"
 "Example model" = "https://huggingface.co/ai-anytime/qwen-1.5b-abliterated"
 
 [project.optional-dependencies]

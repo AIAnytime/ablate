@@ -66,3 +66,10 @@ table.compare{width:100%;border-collapse:collapse;font-size:.93rem;min-width:640
 @media (max-width:640px){
   .grid2,.grid3,.grid4,.models,.steps3{grid-template-columns:1fr}
 }
+.paper-split{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:center}
+.paper-thumb img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);background:#fff;transform:rotate(-1.5deg);transition:transform .2s}
+.paper-thumb:hover img{transform:rotate(0)}
+.paper-split p{color:var(--muted)}
+.term-bar .copy{margin-left:auto}
+@media (max-width:820px){.paper-split{grid-template-columns:1fr}.paper-thumb{max-width:300px;margin:0 auto}}
+.paper-split p+p{margin-top:12px}.paper-split h2{margin-bottom:12px}

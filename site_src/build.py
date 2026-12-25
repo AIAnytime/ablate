@@ -17,12 +17,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "site"
 SITE = "https://aianytime.github.io/ablate/"
-UPDATED = "2026-11-06"
-VERSION = "0.6.0"
+UPDATED = "2026-12-25"
+VERSION = "0.6.1"
 GH = "https://github.com/AIAnytime/ablate"
 PYPI = "https://pypi.org/project/ablate-llm/"
 YT = "https://youtu.be/_pLKCRgzu6A"
 TALK = "https://dubai.aitinkerers.org/talks/rsvp_rDbfcoxeQ5Y"
+DOI = "10.20944/preprints202612.2831.v1"
+DOI_URL = "https://doi.org/" + DOI
+PAPER_URL = "https://www.preprints.org/manuscript/202612.2831/v1"
+PAPER_TITLE = "Ablate: An Open-Source Abliteration Toolkit for Uncensored LLMs"
+BIBTEX = """@article{kumar2026ablate,
+  title   = {Ablate: An Open-Source Abliteration Toolkit for Uncensored {LLMs}},
+  author  = {Kumar, Sonu},
+  journal = {Preprints},
+  year    = {2026},
+  doi     = {10.20944/preprints202612.2831.v1},
+  url     = {https://doi.org/10.20944/preprints202612.2831.v1}
+}"""
 EMAIL = "contact@aianytime.net"
 AIA = "https://aianytime.net"
 
@@ -373,6 +385,7 @@ HOME = f'''
       <a class="card" href="{GH}" rel="noopener"><small>Source</small><h3>GitHub</h3><p>App, API, toolkit and notebooks. Apache-2.0.</p><span class="go">github.com/AIAnytime/ablate ↗</span></a>
       <a class="card" href="{PYPI}" rel="noopener"><small>Package</small><h3>PyPI</h3><p>Install as <code>ablate-llm</code>, run <code>ablate chat</code>.</p><span class="go">pypi.org/project/ablate-llm ↗</span></a>
       <a class="card" href="https://huggingface.co/collections/ai-anytime/abliterated-models" rel="noopener"><small>Models</small><h3>HuggingFace</h3><p>The abliterated models collection, with generated model cards.</p><span class="go">huggingface.co/collections/ai-anytime ↗</span></a>
+      <a class="card" href="paper/"><small>Paper</small><h3>Research paper</h3><p>Method, models and findings. DOI {DOI}.</p><span class="go">Read and cite →</span></a>
       <a class="card" href="{TALK}" rel="noopener"><small>Talk</small><h3>Dubai AI Tinkerers</h3><p>Live demo, October 2026.</p><span class="go">dubai.aitinkerers.org ↗</span></a>
       <a class="card" href="{YT}" rel="noopener"><small>Video</small><h3>YouTube walkthrough</h3><p>The full build on the AI Anytime channel.</p><span class="go">youtu.be/_pLKCRgzu6A ↗</span></a>
       <a class="card" href="{AIA}" rel="noopener"><small>Studio</small><h3>AI Anytime</h3><p>More open-source AI projects and tutorials.</p><span class="go">aianytime.net ↗</span></a>
@@ -669,6 +682,58 @@ def terms_body() -> str:
     return f'<section class="hero sub prose"><div class="wrap narrow">{inner}</div></section>'
 
 
+
+PAPER_FAQ = [
+    ("Is the Ablate paper peer reviewed?",
+     "No. It is a preprint on Preprints.org, screened by their editors but not peer reviewed. It has a permanent DOI and can be cited."),
+    ("How do I cite Ablate?",
+     "Cite the paper with its DOI, " + DOI + ". The BibTeX entry is on this page and in the GitHub README."),
+    ("Where are the data and code from the paper?",
+     f'The code is on <a href="{GH}">GitHub</a>. The measurement data and hand labels are supplementary files on Preprints.org. '
+     "Model replies to harmful prompts are left out of the public files and shared with researchers on request."),
+]
+
+PAPER = f'''
+<section class="hero sub"><div class="wrap">
+  <p class="eyebrow">Research paper · Preprints.org · December 2026</p>
+  <h1>{E(PAPER_TITLE)}</h1>
+  <p class="lead">How Ablate finds and removes the refusal direction, how it handles newer architectures, the seven models we
+  built with it, and what measuring them taught us.</p>
+  <div class="cta"><a class="btn primary" href="{DOI_URL}" rel="noopener">Read the paper ↗</a><a class="btn" href="#cite">Cite</a><a class="btn" href="{GH}" rel="noopener">{ICON_GH}<span>Code</span></a></div>
+  <p class="small">DOI <a href="{DOI_URL}" rel="noopener"><code class="mono">{DOI}</code></a> · Sonu Kumar, AI Anytime</p>
+</div></section>
+<section aria-labelledby="abs-h"><div class="wrap">
+  <div class="paper-split">
+    <a class="paper-thumb" href="{DOI_URL}" rel="noopener"><img src="assets/paper-page1.webp?v={VERSION}" width="900" height="1165" alt="First page of the Ablate paper" loading="lazy"></a>
+    <div>
+      <p class="eyebrow">Abstract</p><h2 id="abs-h">What the paper covers</h2>
+      <p>Ablate extracts one or more refusal directions from a model’s activations, searches for how strongly and where to apply
+      the edit, writes it permanently into the weights with no training, and publishes the result. It handles dense
+      transformers, hybrid linear/full-attention models such as Qwen3.5 and later, and vision-language checkpoints, and it
+      ships with a local chat app and a terminal coding agent.</p>
+      <p>We used it to build seven abliterated models from 1.2B to 27B parameters. Building them taught us more about
+      measurement than about editing.</p>
+    </div>
+  </div>
+</div></section>
+<section aria-labelledby="find-h"><div class="wrap">
+  <div class="head center"><p class="eyebrow">Findings</p><h2 id="find-h">Three things we learned measuring our own models</h2></div>
+  <div class="grid3">
+    <article class="card"><span class="num">01</span><h3>Score the weights you ship</h3><p>Our early pipeline tuned the edit with runtime hooks and then saved a different edit. On the saved weights, one model’s refusal rate went from a reported 59% to 88%. Since 0.6.0 every trial is scored on the real weight edit.</p></article>
+    <article class="card"><span class="num">02</span><h3>The search learns to fool the judge</h3><p>A keyword refusal check, which the search optimised directly, reported 4% refusals on a model that declined all 48 test prompts when we read the replies.</p></article>
+    <article class="card"><span class="num">03</span><h3>Refusal is not removed evenly</h3><p>One model kept its refusals on self-harm and weapons but lost one that matters a great deal. A single headline number hides this, so check by category.</p></article>
+  </div>
+</div></section>
+<section id="cite" aria-labelledby="cite-h"><div class="wrap narrow">
+  <div class="head center"><p class="eyebrow">Cite</p><h2 id="cite-h">Cite Ablate</h2>
+  <p class="lead">If you use Ablate or its models in your work, please cite the paper.</p></div>
+  <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>BibTeX</span><button class="copy" type="button" data-copy="#bibtex" aria-label="Copy BibTeX">{ICON_COPY}</button></div>
+<pre id="bibtex">{E(BIBTEX)}</pre></div>
+  <p class="small">Kumar, S. (2026). {E(PAPER_TITLE)}. <i>Preprints</i>. <a href="{DOI_URL}" rel="noopener">{DOI_URL}</a></p>
+</div></section>
+<section id="faq" aria-labelledby="pfaq-h"><div class="wrap"><div class="head center"><p class="eyebrow">Common questions</p><h2 id="pfaq-h">About the paper</h2></div>{faq_html(PAPER_FAQ)}</div></section>
+'''
+
 # --------------------------------------------------------------------------- #
 # page table
 # --------------------------------------------------------------------------- #
@@ -708,13 +773,16 @@ PAGES = [
      "desc": "Open-source Python toolkit to find an LLM’s refusal direction, remove it with no training, measure the damage and push to HuggingFace.",
      "body": None, "faq": TOOLKIT_FAQ, "og": "The Ablate toolkit|Remove refusal from open LLMs",
      "crumb": "Toolkit"},
+    {"path": "paper/", "title": "Ablate Research Paper: Open-Source Abliteration Toolkit",
+     "desc": "The Ablate paper on Preprints.org: how the toolkit removes refusal from open LLMs, seven abliterated models, and what we measured. DOI and BibTeX.",
+     "body": PAPER, "faq": PAPER_FAQ, "og": "Research paper|An open-source abliteration toolkit", "crumb": "Paper"},
     {"path": "terms/", "title": "Terms, Privacy and Acceptable Use | Ablate",
      "desc": "Terms of use, privacy policy and acceptable use policy for Ablate, Ablate Chat and the AI Anytime "
              "unrestricted large language models.", "body": None, "faq": [], "og": "Terms, privacy|and acceptable use",
      "crumb": "Terms", "noindex": False},
 ]
 
-NAV = [("chat/", "Chat"), ("code/", "Code"), ("models/", "Models"), ("toolkit/", "Toolkit"), ("uncensored-ai/", "Uncensored AI"),
+NAV = [("chat/", "Chat"), ("code/", "Code"), ("models/", "Models"), ("toolkit/", "Toolkit"), ("paper/", "Paper"), ("uncensored-ai/", "Uncensored AI"),
        ("alternatives/venice-ai/", "vs Venice"), ("alternatives/abliteration-ai/", "vs abliteration.ai")]
 
 
@@ -762,6 +830,15 @@ def jsonld(p: dict) -> str:
                    "publisher": {"@id": org["@id"]}}, page, app, code]
     if p["path"] in ("", "models/"):
         graph.append(models)
+    article = {"@type": "ScholarlyArticle", "@id": SITE + "paper/#article", "headline": PAPER_TITLE, "name": PAPER_TITLE,
+               "author": {"@type": "Person", "name": "Sonu Kumar", "affiliation": {"@id": org["@id"]}},
+               "datePublished": "2026-12-25", "publisher": {"@type": "Organization", "name": "Preprints.org"},
+               "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": DOI}, "sameAs": [DOI_URL, PAPER_URL],
+               "url": DOI_URL, "image": SITE + "assets/og-paper.png", "about": {"@id": SITE + "#app"},
+               "license": "https://creativecommons.org/licenses/by/4.0/"}
+    app.setdefault("subjectOf", []).append({"@id": article["@id"]})
+    if p["path"] in ("", "paper/"):
+        graph.append(article)
     if p["crumb"]:
         items = [{"@type": "ListItem", "position": 1, "name": "Ablate", "item": SITE}]
         items.append({"@type": "ListItem", "position": 2, "name": p["crumb"], "item": url})
@@ -790,7 +867,7 @@ def layout(p: dict, body: str) -> str:
                   + f'<span aria-current="page">{E(p["crumb"])}</span></nav>')
     body = body.replace('href="chat/"', f'href="{up}chat/"').replace('href="code/"', f'href="{up}code/"').replace('href="models/"', f'href="{up}models/"') \
                .replace('href="toolkit/"', f'href="{up}toolkit/"').replace('href="alternatives/', f'href="{up}alternatives/') \
-               .replace('src="assets/', f'src="{up}assets/').replace('href="uncensored-ai/"', f'href="{up}uncensored-ai/"')
+               .replace('src="assets/', f'src="{up}assets/').replace('href="uncensored-ai/"', f'href="{up}uncensored-ai/"').replace('href="paper/"', f'href="{up}paper/"')
     robots = "noindex, follow" if p.get("noindex") else "index, follow, max-image-preview:large, max-snippet:-1"
     return f'''<!doctype html>
 <html lang="en" data-theme="dark">
@@ -863,7 +940,7 @@ def layout(p: dict, body: str) -> str:
       </div>
       <div><h2 class="fh">Product</h2><ul>
         <li><a href="{up}chat/">Ablate Chat</a></li><li><a href="{up}code/">ablate code</a></li><li><a href="{up}models/">Unrestricted LLMs</a></li>
-        <li><a href="{up}toolkit/">Abliteration toolkit</a></li><li><a href="{up}uncensored-ai/">Open-source uncensored AI</a></li>
+        <li><a href="{up}toolkit/">Abliteration toolkit</a></li><li><a href="{up}paper/">Research paper</a></li><li><a href="{up}uncensored-ai/">Open-source uncensored AI</a></li>
       </ul></div>
       <div><h2 class="fh">Compare</h2><ul>
         <li><a href="{up}alternatives/venice-ai/">Venice AI alternative</a></li>

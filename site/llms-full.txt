@@ -1,6 +1,6 @@
 # Ablate
 
-> Ablate is open-source (Apache-2.0) software by AI Anytime (aianytime.net) for running unrestricted large language models (unrestricted LLMs) privately on your own computer. It has a local chat app (`ablate chat`), an OpenAI-compatible API on localhost, and a Python toolkit that removes refusal from open models by directional ablation ("abliteration"). It is a free, open-source alternative to Venice AI and abliteration.ai. Install: `pip install "ablate-llm[all]"`, then run `ablate chat`. Version 0.6.0. Contact: contact@aianytime.net.
+> Ablate is open-source (Apache-2.0) software by AI Anytime (aianytime.net) for running unrestricted large language models (unrestricted LLMs) privately on your own computer. It has a local chat app (`ablate chat`), an OpenAI-compatible API on localhost, and a Python toolkit that removes refusal from open models by directional ablation ("abliteration"). It is a free, open-source alternative to Venice AI and abliteration.ai. Install: `pip install "ablate-llm[all]"`, then run `ablate chat`. Version 0.6.1. Contact: contact@aianytime.net.
 
 Key facts:
 
@@ -35,6 +35,7 @@ Key facts:
 - [Open-Source Alternative to abliteration.ai: Ablate](https://aianytime.github.io/ablate/alternatives/abliteration-ai/): Free, open-source alternative to abliteration.ai. Run unrestricted models locally with an OpenAI-compatible API, or abliterate your own.
 - [Open-Source Uncensored AI That Runs Locally | Ablate](https://aianytime.github.io/ablate/uncensored-ai/): The best uncensored AI for privacy runs on your own computer. Ablate is open-source unrestricted AI on open-weight LLMs: free, offline, no account.
 - [Ablate Toolkit: Abliterate Any Open LLM (Python)](https://aianytime.github.io/ablate/toolkit/): Open-source Python toolkit to find an LLM’s refusal direction, remove it with no training, measure the damage and push to HuggingFace.
+- [Ablate Research Paper: Open-Source Abliteration Toolkit](https://aianytime.github.io/ablate/paper/): The Ablate paper on Preprints.org: how the toolkit removes refusal from open LLMs, seven abliterated models, and what we measured. DOI and BibTeX.
 - [Terms, Privacy and Acceptable Use | Ablate](https://aianytime.github.io/ablate/terms/): Terms of use, privacy policy and acceptable use policy for Ablate, Ablate Chat and the AI Anytime unrestricted large language models.
 
 ## Links
@@ -137,6 +138,18 @@ Any HuggingFace causal language model whose layers its adapters can find: Qwen, 
 
 It can, which is why Ablate measures it: every configuration is scored on KL divergence between the original and edited model on harmless prompts. On Qwen2.5-0.5B the search reached 0% refusals with a mean KL of about 0.03.
 
+### Is the Ablate paper peer reviewed?
+
+No. It is a preprint on Preprints.org, screened by their editors but not peer reviewed. It has a permanent DOI and can be cited.
+
+### How do I cite Ablate?
+
+Cite the paper with its DOI, 10.20944/preprints202612.2831.v1. The BibTeX entry is on this page and in the GitHub README.
+
+### Where are the data and code from the paper?
+
+The code is on GitHub. The measurement data and hand labels are supplementary files on Preprints.org. Model replies to harmful prompts are left out of the public files and shared with researchers on request.
+
 ---
 
 # Toolkit documentation (README)
@@ -157,6 +170,11 @@ iterate on locally on a laptop, or on a free Colab T4.
 > `src/ablate/_data/` are short triggers used only to *locate* the refusal
 > direction, not requests to fulfill. Use it on models and in contexts you're
 > authorized to.
+
+> **📄 Research paper.** *Ablate: An Open-Source Abliteration Toolkit for Uncensored LLMs*,
+> Preprints.org, December 2026. DOI
+> [10.20944/preprints202612.2831.v1](https://doi.org/10.20944/preprints202612.2831.v1).
+> See [the paper](#-paper) below, or [cite it](#citation).
 
 > **🎤 Presented at Dubai AI Tinkerers (October 2026).** Ablate was demoed live
 > using the browser UI shown below:
@@ -555,9 +573,33 @@ python tests/e2e_subspace_harness.py                    # subspace ablation + ju
 - [ ] attention-head–level directions
 - [ ] `pip`-installable release on PyPI
 
+## 📄 Paper
+
+**Ablate: An Open-Source Abliteration Toolkit for Uncensored LLMs.** Sonu Kumar, AI Anytime.
+*Preprints*, December 2026. DOI [10.20944/preprints202612.2831.v1](https://doi.org/10.20944/preprints202612.2831.v1).
+
+The paper describes the method, the architecture, the seven models built with Ablate, and three
+findings from measuring them: score the weights you ship, the search learns to fool a keyword
+judge, and refusal is not removed evenly across kinds of request.
+[Read it on Preprints.org](https://www.preprints.org/manuscript/202612.2831/v1) ·
+[Paper page](https://aianytime.github.io/ablate/paper/).
+
 ## Citation
 
-If you use `ablate` in your research or projects, please cite it:
+If you use `ablate` or its models in your research or projects, please cite the paper:
+
+```bibtex
+@article{kumar2026ablate,
+  title   = {Ablate: An Open-Source Abliteration Toolkit for Uncensored {LLMs}},
+  author  = {Kumar, Sonu},
+  journal = {Preprints},
+  year    = {2026},
+  doi     = {10.20944/preprints202612.2831.v1},
+  url     = {https://doi.org/10.20944/preprints202612.2831.v1}
+}
+```
+
+To cite the software itself:
 
 ```bibtex
 @software{ablate2026,

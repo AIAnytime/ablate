@@ -3,8 +3,8 @@
 Used by both ``ablate chat`` and ``ablate code``. A typical setup is a RunPod
 GPU pod running vLLM with one of the abliterated models:
 
-    vllm serve ai-anytime/Llama-3.2-3B-Instruct-abliterated --port 8000 --api-key <secret> \\
-        --enable-auto-tool-choice --tool-call-parser llama3_json
+    vllm serve ai-anytime/Mistral-Nemo-Instruct-2407-abliterated --port 8000 --api-key <secret> \\
+        --enable-auto-tool-choice --tool-call-parser mistral
 
 RunPod exposes the port at ``https://<pod-id>-8000.proxy.runpod.net``; that plus
 ``/v1`` is the base URL. Connections are stored in the local Ablate database
