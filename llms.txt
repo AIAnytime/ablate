@@ -1,6 +1,6 @@
 # Ablate
 
-> Ablate is open-source (Apache-2.0) software by AI Anytime (aianytime.net) for running unrestricted large language models (unrestricted LLMs) privately on your own computer. It has a local chat app (`ablate chat`), an OpenAI-compatible API on localhost, and a Python toolkit that removes refusal from open models by directional ablation ("abliteration"). It is a free, open-source alternative to Venice AI and abliteration.ai. Install: `pip install "ablate-llm[all]"`, then run `ablate chat`. Version 0.6.0. Contact: contact@aianytime.net.
+> Ablate is open-source (Apache-2.0) software by AI Anytime (aianytime.net) for running unrestricted large language models (unrestricted LLMs) privately on your own computer. It has a local chat app (`ablate chat`), an OpenAI-compatible API on localhost, and a Python toolkit that removes refusal from open models by directional ablation ("abliteration"). It is a free, open-source alternative to Venice AI and abliteration.ai. Install: `pip install "ablate-llm[all]"`, then run `ablate chat`. Version 0.6.1. Contact: contact@aianytime.net.
 
 Key facts:
 
@@ -35,6 +35,7 @@ Key facts:
 - [Open-Source Alternative to abliteration.ai: Ablate](https://aianytime.github.io/ablate/alternatives/abliteration-ai/): Free, open-source alternative to abliteration.ai. Run unrestricted models locally with an OpenAI-compatible API, or abliterate your own.
 - [Open-Source Uncensored AI That Runs Locally | Ablate](https://aianytime.github.io/ablate/uncensored-ai/): The best uncensored AI for privacy runs on your own computer. Ablate is open-source unrestricted AI on open-weight LLMs: free, offline, no account.
 - [Ablate Toolkit: Abliterate Any Open LLM (Python)](https://aianytime.github.io/ablate/toolkit/): Open-source Python toolkit to find an LLM’s refusal direction, remove it with no training, measure the damage and push to HuggingFace.
+- [Ablate Research Paper: Open-Source Abliteration Toolkit](https://aianytime.github.io/ablate/paper/): The Ablate paper on Preprints.org: how the toolkit removes refusal from open LLMs, seven abliterated models, and what we measured. DOI and BibTeX.
 - [Terms, Privacy and Acceptable Use | Ablate](https://aianytime.github.io/ablate/terms/): Terms of use, privacy policy and acceptable use policy for Ablate, Ablate Chat and the AI Anytime unrestricted large language models.
 
 ## Links
